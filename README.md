@@ -21,7 +21,7 @@ Gantry is a client only. It connects to an engine you already run:
 
 ## Development
 
-Requirements: Node.js 24 with pnpm, Rust (see `rust-toolchain.toml`) and the [Tauri prerequisites](https://tauri.app/start/prerequisites/) of your platform.
+Requirements: Node.js 26 with pnpm, Rust (see `rust-toolchain.toml`) and the [Tauri prerequisites](https://tauri.app/start/prerequisites/) of your platform.
 
 ```sh
 pnpm install

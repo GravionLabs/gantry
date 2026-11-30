@@ -14,7 +14,7 @@ type Appearance = AppSettings["appearance"];
 
 /**
  * Keeps the values of the shared Appearance page of helix in `settings.json`. Helix applies them to `HxTheme` and
- * the font variables (`provideHxSettings` in `app.config.ts`); each setter saves its field at once.
+ * the font variables (`provideGantrySettings` in `settings/gantry-settings.ts`); each setter saves its field at once.
  */
 @Injectable({ providedIn: "root" })
 export class GantryAppearanceStore implements HxAppearanceStore {
@@ -44,8 +44,8 @@ export class GantryAppearanceStore implements HxAppearanceStore {
     return this.save({ uiFontSize });
   }
 
-  private save(change: Partial<Appearance>): Promise<void> {
-    return this.settings.update((current) => ({
+  private async save(change: Partial<Appearance>): Promise<void> {
+    await this.settings.update((current) => ({
       ...current,
       appearance: { ...current.appearance, ...change },
     }));

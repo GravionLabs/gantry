@@ -43,8 +43,8 @@ export class UpdateSettings {
     if (this.settings.updates().autoCheck) await this.service.start();
   }
 
-  setAutoCheck(autoCheck: boolean): Promise<void> {
-    return this.settings.update((current) => ({ ...current, updates: { autoCheck } }));
+  async setAutoCheck(autoCheck: boolean): Promise<void> {
+    await this.settings.update((current) => ({ ...current, updates: { autoCheck } }));
   }
 
   checkNow(): Promise<void> {

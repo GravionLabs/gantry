@@ -32,6 +32,44 @@ describe("sanitizeSettings", () => {
     expect(sanitizeSettings({ appearance: { theme: "dark" } }).appearance.theme).toBe("dark");
   });
 
+  it("keeps valid values of every appearance field", () => {
+    const appearance = {
+      theme: "light",
+      density: "compact",
+      uiFontFamily: "Inter",
+      uiFontSize: 24,
+    };
+    expect(sanitizeSettings({ appearance }).appearance).toEqual(appearance);
+    expect(sanitizeSettings({ appearance: { uiFontSize: 10 } }).appearance.uiFontSize).toBe(10);
+    expect(
+      sanitizeSettings({ appearance: { uiFontFamily: "  Fira Sans " } }).appearance.uiFontFamily,
+    ).toBe("Fira Sans");
+  });
+
+  it.each([
+    ["theme", "neon"],
+    ["theme", 1],
+    ["density", "cozy"],
+    ["density", null],
+    ["uiFontFamily", 12],
+    ["uiFontFamily", null],
+    ["uiFontSize", 9],
+    ["uiFontSize", 25],
+    ["uiFontSize", 13.5],
+    ["uiFontSize", "14"],
+  ])("replaces an invalid appearance %s (%j) with its default", (field, value) => {
+    expect(sanitizeSettings({ appearance: { [field]: value } }).appearance).toEqual(
+      DEFAULT_SETTINGS.appearance,
+    );
+  });
+
+  it("keeps the theme of an old file that has only appearance.theme", () => {
+    expect(sanitizeSettings({ appearance: { theme: "dark" } }).appearance).toEqual({
+      ...DEFAULT_SETTINGS.appearance,
+      theme: "dark",
+    });
+  });
+
   it("falls back to the default for an invalid value and drops unknown keys", () => {
     const result = sanitizeSettings({ appearance: { theme: "neon", extra: 1 }, other: true });
     expect(result).toEqual(DEFAULT_SETTINGS);
@@ -54,23 +92,27 @@ describe("SettingsService", () => {
     const { service } = setup(new Error("settings file /x: bad"));
     await service.load();
     expect(service.settings()).toEqual(DEFAULT_SETTINGS);
-    expect(service.error()).toBe("settings file /x: bad");
+    expect(service.error()).toEqual({ action: "load", message: "settings file /x: bad" });
     expect(service.loaded()).toBe(true);
   });
 
   it("writes a change through save_settings", async () => {
     const { service, save } = setup({});
     await service.load();
-    await service.update((s) => ({ ...s, appearance: { theme: "dark" } }));
+    const appearance = { ...DEFAULT_SETTINGS.appearance, theme: "dark" as const };
+    await service.update((s) => ({ ...s, appearance }));
     expect(service.appearance().theme).toBe("dark");
-    expect(save).toHaveBeenCalledWith({ ...DEFAULT_SETTINGS, appearance: { theme: "dark" } });
+    expect(save).toHaveBeenCalledWith({ ...DEFAULT_SETTINGS, appearance });
     expect(service.error()).toBeNull();
   });
 
   it("sanitizes a change and reports a failed write", async () => {
     const { service, save } = setup({}, true);
-    await service.update((s) => ({ ...s, appearance: { theme: "neon" as never } }));
+    await service.update((s) => ({
+      ...s,
+      appearance: { ...s.appearance, theme: "neon" as never },
+    }));
     expect(save).toHaveBeenCalledWith(DEFAULT_SETTINGS);
-    expect(service.error()).toBe("disk full");
+    expect(service.error()).toEqual({ action: "save", message: "disk full" });
   });
 });

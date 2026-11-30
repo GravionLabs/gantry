@@ -5,10 +5,13 @@
   --gantry-container: #2bb3c0;
   --h-primary-color: var(--gantry-accent);
   --h-primary-contrast-color: #1a1300;
+  // The error tone of the status bar (unreachable endpoint). helix-desktop falls back to the muted --h-red-700.
+  --h-error-color: #b91c1c;
 }
 
 // The helix components size themselves in rem, so the root font size sets the density of the whole content area.
-// 13px matches the desktop chrome of helix-desktop (10px to 12px) instead of the 16px default of the web view.
+// 13px matches the desktop chrome of helix-desktop (10px to 12px) instead of the 16px default of the web view. It is
+// the default of the UI font size setting, which helix writes inline on <html> and so wins over this rule.
 html {
   font-size: 13px;
 }
@@ -19,7 +22,8 @@ body {
   height: 100%;
   background: var(--h-content-background);
   color: var(--h-text-color);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  // The UI font family setting (`--hx-font-family`, set by helix while it is not empty), else the system font.
+  font-family: var(--hx-font-family, system-ui, -apple-system, "Segoe UI", sans-serif);
 }
 
 // The view icons are outline drawings without presentation attributes; draw them as strokes in the text colour

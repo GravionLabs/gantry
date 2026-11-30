@@ -1,4 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
+import {
+  HxButton,
+  HxField,
+  HxFieldset,
+  HxList,
+  HxListRow,
+  HxMessage,
+  HxRadio,
+  HxSwitch,
+} from "@gravionlabs/helix-ui";
 
 import {
   REFRESH_INTERVALS,
@@ -7,7 +17,7 @@ import {
   type Theme,
 } from "../core/settings/settings-core";
 import { SettingsService } from "../core/settings/settings.service";
-import { ThemeService } from "../core/settings/theme";
+import { GantryAppearanceStore } from "../core/settings/appearance-store";
 import { UpdateSettings } from "../core/settings/updates";
 import {
   SETTINGS_CATEGORIES,
@@ -20,13 +30,14 @@ import {
 @Component({
   selector: "app-settings-view",
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [HxButton, HxField, HxFieldset, HxList, HxListRow, HxMessage, HxRadio, HxSwitch],
   templateUrl: "./settings-view.html",
   styleUrl: "./settings-view.css",
 })
 export class SettingsView {
   protected readonly settings = inject(SettingsService);
   protected readonly updates = inject(UpdateSettings);
-  private readonly themes = inject(ThemeService);
+  private readonly appearance = inject(GantryAppearanceStore);
   protected readonly themeChoices = THEMES.map((id) => ({
     id,
     label: id[0].toUpperCase() + id.slice(1),
@@ -47,6 +58,11 @@ export class SettingsView {
     writeSelectedCategory(localStorage, resolved);
   }
 
+  /** Writes the settings as they are shown once more. */
+  protected retrySave(): void {
+    void this.settings.update((current) => current);
+  }
+
   protected setAutoCheck(event: Event): void {
     void this.updates.setAutoCheck((event.target as HTMLInputElement).checked);
   }
@@ -64,6 +80,6 @@ export class SettingsView {
   }
 
   protected chooseTheme(theme: Theme): void {
-    void this.themes.setTheme(theme);
+    void this.appearance.setMode(theme);
   }
 }

@@ -1,27 +1,7 @@
-import {
-  ApplicationConfig,
-  type EnvironmentProviders,
-  inject,
-  provideBrowserGlobalErrorListeners,
-} from "@angular/core";
-import { provideHxSettings } from "@gravionlabs/helix-desktop";
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from "@angular/core";
 import { provideHxTheme } from "@gravionlabs/helix-ui";
 
-import { GantryAppearanceStore } from "./core/settings/appearance-store";
-
-/**
- * The shared settings of helix; the Appearance page reads and writes `settings.json` through
- * `GantryAppearanceStore`. `provideHxSettings` reads `store` in its environment initializer, an injection context.
- */
-export function provideGantrySettings(): EnvironmentProviders {
-  return provideHxSettings({
-    appearance: {
-      get store() {
-        return inject(GantryAppearanceStore);
-      },
-    },
-  });
-}
+import { provideGantrySettings } from "./settings/gantry-settings";
 
 export const appConfig: ApplicationConfig = {
   providers: [

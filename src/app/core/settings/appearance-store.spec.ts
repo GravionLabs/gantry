@@ -10,7 +10,7 @@ import {
 import { HxTheme, provideHxTheme } from "@gravionlabs/helix-ui";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { provideGantrySettings } from "../../app.config";
+import { provideGantrySettings } from "../../settings/gantry-settings";
 import { GantryAppearanceStore } from "./appearance-store";
 import { DEFAULT_SETTINGS } from "./settings-core";
 import { SETTINGS_BACKEND, SettingsService, type SettingsBackend } from "./settings.service";

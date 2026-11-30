@@ -11,7 +11,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { App } from "./app";
 import { type EndpointEntry, EndpointStore } from "./core/endpoint-store";
 import { SettingsService } from "./core/settings/settings.service";
-import { ThemeService } from "./core/settings/theme";
 import { UpdateSettings } from "./core/settings/updates";
 import { ShellService } from "./core/shell/shell.service";
 
@@ -58,7 +57,6 @@ function open(list: EndpointEntry[]) {
       { provide: ShellService, useValue: shell },
       { provide: SettingsService, useValue: { load: vi.fn() } },
       { provide: UpdateSettings, useValue: { startup: vi.fn() } },
-      { provide: ThemeService, useValue: {} },
     ],
   });
   const fixture = TestBed.createComponent(App);
@@ -206,7 +204,6 @@ describe("empty state of a resource view", () => {
         { provide: ShellService, useValue: shell },
         { provide: SettingsService, useValue: { load: vi.fn() } },
         { provide: UpdateSettings, useValue: { startup: vi.fn() } },
-        { provide: ThemeService, useValue: {} },
       ],
     });
     const fixture = TestBed.createComponent(App);

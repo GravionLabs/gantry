@@ -1,6 +1,21 @@
-/** The theme choices of the Appearance section. */
-export const THEMES = ["system", "light", "dark"] as const;
-export type Theme = (typeof THEMES)[number];
+import {
+  HX_COLOR_MODES,
+  HX_DENSITIES,
+  type HxColorMode,
+  type HxDensity,
+} from "@gravionlabs/helix-ui";
+
+/** The theme choices of the Appearance page: the color modes of helix. */
+export const THEMES = HX_COLOR_MODES;
+export type Theme = HxColorMode;
+
+/** The densities of the Appearance page. */
+export const DENSITIES = HX_DENSITIES;
+export type Density = HxDensity;
+
+/** The range of the UI font size in px; helix applies it from 10 to 24. */
+export const UI_FONT_SIZE_MIN = 10;
+export const UI_FONT_SIZE_MAX = 24;
 
 /** The refresh intervals of the lists in seconds; 0 is off (events and the Refresh button only). */
 export const REFRESH_INTERVALS = [0, 2, 5, 10, 30] as const;
@@ -8,7 +23,13 @@ export type RefreshInterval = (typeof REFRESH_INTERVALS)[number];
 
 /** The application settings as the views see them. The pages of #113 to #116 add their values here. */
 export interface AppSettings {
-  readonly appearance: { readonly theme: Theme };
+  /** What the shared Appearance page of helix shows; an empty `uiFontFamily` is the font of the app. */
+  readonly appearance: {
+    readonly theme: Theme;
+    readonly density: Density;
+    readonly uiFontFamily: string;
+    readonly uiFontSize: number;
+  };
   readonly updates: { readonly autoCheck: boolean };
   /** What the containers view starts with; its toggles change the current view only. */
   readonly containers: { readonly showStats: boolean; readonly groupByStack: boolean };
@@ -17,7 +38,7 @@ export interface AppSettings {
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  appearance: { theme: "system" },
+  appearance: { theme: "system", density: "comfortable", uiFontFamily: "", uiFontSize: 13 },
   updates: { autoCheck: true },
   containers: { showStats: false, groupByStack: false },
   engine: { refreshSeconds: 0 },
@@ -31,6 +52,16 @@ function record(value: unknown): Record<string, unknown> {
 
 function flag(value: unknown, fallback: boolean): boolean {
   return typeof value === "boolean" ? value : fallback;
+}
+
+function text(value: unknown, fallback: string): string {
+  return typeof value === "string" ? value.trim() : fallback;
+}
+
+function integerIn(value: unknown, min: number, max: number, fallback: number): number {
+  return Number.isInteger(value) && (value as number) >= min && (value as number) <= max
+    ? (value as number)
+    : fallback;
 }
 
 function oneOf<T extends string | number>(value: unknown, allowed: readonly T[], fallback: T): T {
@@ -49,6 +80,14 @@ export function sanitizeSettings(raw: unknown): AppSettings {
   return {
     appearance: {
       theme: oneOf(appearance["theme"], THEMES, DEFAULT_SETTINGS.appearance.theme),
+      density: oneOf(appearance["density"], DENSITIES, DEFAULT_SETTINGS.appearance.density),
+      uiFontFamily: text(appearance["uiFontFamily"], DEFAULT_SETTINGS.appearance.uiFontFamily),
+      uiFontSize: integerIn(
+        appearance["uiFontSize"],
+        UI_FONT_SIZE_MIN,
+        UI_FONT_SIZE_MAX,
+        DEFAULT_SETTINGS.appearance.uiFontSize,
+      ),
     },
     updates: {
       autoCheck: flag(updates["autoCheck"], DEFAULT_SETTINGS.updates.autoCheck),

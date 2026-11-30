@@ -17,7 +17,7 @@ import {
   type Theme,
 } from "../core/settings/settings-core";
 import { SettingsService } from "../core/settings/settings.service";
-import { ThemeService } from "../core/settings/theme";
+import { GantryAppearanceStore } from "../core/settings/appearance-store";
 import { UpdateSettings } from "../core/settings/updates";
 import {
   SETTINGS_CATEGORIES,
@@ -37,7 +37,7 @@ import {
 export class SettingsView {
   protected readonly settings = inject(SettingsService);
   protected readonly updates = inject(UpdateSettings);
-  private readonly themes = inject(ThemeService);
+  private readonly appearance = inject(GantryAppearanceStore);
   protected readonly themeChoices = THEMES.map((id) => ({
     id,
     label: id[0].toUpperCase() + id.slice(1),
@@ -80,6 +80,6 @@ export class SettingsView {
   }
 
   protected chooseTheme(theme: Theme): void {
-    void this.themes.setTheme(theme);
+    void this.appearance.setMode(theme);
   }
 }

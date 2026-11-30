@@ -53,15 +53,21 @@ export class SettingsService {
     return this.loading;
   }
 
-  /** Applies a change and writes the whole settings through `save_settings`. */
-  async update(change: (current: AppSettings) => AppSettings): Promise<void> {
+  /**
+   * Applies a change and writes the whole settings through `save_settings`. Resolves to the failure of this write,
+   * else null; it never rejects.
+   */
+  async update(change: (current: AppSettings) => AppSettings): Promise<SettingsFailure | null> {
     const next = sanitizeSettings(change(this.state()));
     this.state.set(next);
     try {
       await this.backend.save(next);
       this.failure.set(null);
+      return null;
     } catch (error) {
-      this.failure.set({ action: "save", message: messageOf(error) });
+      const failure: SettingsFailure = { action: "save", message: messageOf(error) };
+      this.failure.set(failure);
+      return failure;
     }
   }
 }

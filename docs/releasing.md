@@ -11,14 +11,14 @@ This is separate from the updater key (see [updater.md](updater.md)).
 
 Repository secrets, passed to the shared workflow by `secrets: inherit`:
 
-| Secret | Content |
-| --- | --- |
-| `APPLE_CERTIFICATE` | the Developer ID Application certificate with its private key, exported as `.p12`, base64 (`base64 -i cert.p12`) |
-| `APPLE_CERTIFICATE_PASSWORD` | the password of that `.p12` |
-| `APPLE_SIGNING_IDENTITY` | e.g. `Developer ID Application: Name (TEAMID)` |
-| `APPLE_API_ISSUER` | the issuer id of the App Store Connect API key |
-| `APPLE_API_KEY` | the key id |
-| `APPLE_API_KEY_CONTENT` | the text of the `.p8` file |
+| Secret                       | Content                                                                                                          |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `APPLE_CERTIFICATE`          | the Developer ID Application certificate with its private key, exported as `.p12`, base64 (`base64 -i cert.p12`) |
+| `APPLE_CERTIFICATE_PASSWORD` | the password of that `.p12`                                                                                      |
+| `APPLE_SIGNING_IDENTITY`     | e.g. `Developer ID Application: Name (TEAMID)`                                                                   |
+| `APPLE_API_ISSUER`           | the issuer id of the App Store Connect API key                                                                   |
+| `APPLE_API_KEY`              | the key id                                                                                                       |
+| `APPLE_API_KEY_CONTENT`      | the text of the `.p8` file                                                                                       |
 
 The certificate and the API key belong to the team, not to this app: the same values sign every GravionLabs app (created
 in GravionLabs/poimen#791, kept in the owner's password manager). No pull request workflow reads them.

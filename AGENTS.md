@@ -45,5 +45,5 @@ cargo test --workspace
 
 - Hierarchy: Epic → Feature → PBI, linked as native sub-issues; dependencies as "blocked by". Titles carry the level prefix (`[PBI] feat(scope): …`).
 - One branch and one PR per PBI; the PR body says `Closes #<PBI>`. Conventional commit messages.
-- Work is integrated on `release/next`; `main` only receives a finished release branch. CI checks run for PRs into `main` and pushes to `release/**`; installers are built only on `main`.
+- Work is integrated on `release/next`; `main` only receives a finished release branch. CI checks run for PRs into `main` and pushes to `release/**`; installers are built only on `main`. The macOS installer is signed and notarized, the Windows one is not ([docs/releasing.md](docs/releasing.md)).
 - Decisions get the `needs-decision` label. Write the ADR in `docs/adr/` with the next free number and Status: Proposed, then wait for the owner.

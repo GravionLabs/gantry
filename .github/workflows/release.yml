@@ -30,6 +30,9 @@ jobs:
       # The application crate needs system libraries; ci.yml checks it.
       ci-exclude: gantry-app
       tauri: true
+      # Sign and notarize the macOS bundle (docs/releasing.md). The shared workflow does it only on main and release/**;
+      # a dispatch on another branch (Gantry RC) builds unsigned and never reads the Apple secrets.
+      sign-macos: true
       # createUpdaterArtifacts is set only by the release config, so tauri dev and local builds need no key.
       # A dispatch on another branch builds "Gantry RC" (dev.gravionlabs.gantry.rc, no updater): it installs next
       # to the stable app and never updates itself.

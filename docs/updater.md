@@ -34,7 +34,7 @@ fails until it is replaced.
 
 ## Signing
 
-Update packages are signed with a Tauri updater key pair. It is **not** the Apple certificate.
+Update packages are signed with a Tauri updater key pair. It is **not** the Apple certificate (see [releasing.md](releasing.md)).
 
 1. Generate it once: `pnpm tauri signer generate -w ~/.tauri/gantry.key` (choose a password).
 2. Put the content of `gantry.key.pub` into `plugins.updater.pubkey` and commit that change.

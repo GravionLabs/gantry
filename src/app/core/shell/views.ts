@@ -73,7 +73,7 @@ export const VIEWS: readonly GantryView[] = [
     icon: "settings",
     placement: "sidebar",
     position: "bottom",
-    description: "Appearance, updates, containers and engine settings.",
+    description: "Appearance, updates, containers, engine and general settings.",
   },
 ];
 

@@ -1,131 +1,22 @@
-<section class="settings" aria-label="Settings">
-  <nav class="categories" aria-label="Settings categories">
-    <h1>Settings</h1>
-    <hx-list aria-label="Settings categories">
-      @for (category of categories; track category.id) {
-      <button
-        hx-list-row
-        type="button"
-        [current]="category.id === selected().id ? 'page' : false"
-        (click)="select(category.id)"
-      >
-        <span class="hx-list-row-label">{{ category.label }}</span>
-      </button>
-      }
-    </hx-list>
-  </nav>
-  <div class="page" role="region" [attr.aria-label]="selected().label">
-    <h2>{{ selected().label }}</h2>
-    <p class="hint">{{ selected().description }}</p>
-    @if (selected().id === 'appearance') {
-    <hx-fieldset class="section" legend="Theme">
-      <div class="group">
-        @for (choice of themeChoices; track choice.id) {
-        <hx-field [label]="choice.label">
-          <input
-            type="radio"
-            hx-radio
-            name="theme"
-            [value]="choice.id"
-            [checked]="settings.appearance().theme === choice.id"
-            (change)="chooseTheme(choice.id)"
-          />
-        </hx-field>
-        }
-      </div>
-    </hx-fieldset>
-    } @if (selected().id === 'updates') {
-    <div class="updates">
-      @if (updates.isRc) {
-      <p class="note">
-        This is a release candidate build. It does not check for updates automatically.
-      </p>
-      } @else {
-      <hx-field label="Check for updates automatically">
-        <input
-          type="checkbox"
-          hx-switch
-          [checked]="settings.updates().autoCheck"
-          (change)="setAutoCheck($event)"
-        />
-      </hx-field>
-      }
-      <div class="check-now">
-        <button
-          hx-button
-          type="button"
-          [loading]="updates.result().kind === 'checking'"
-          (click)="updates.checkNow()"
-        >
-          Check now
-        </button>
-        @switch (updates.result().kind) { @case ('checking') {
-        <span role="status">Checking…</span>
-        } @case ('current') {
-        <span role="status">Gantry is up to date.</span>
-        } @case ('available') {
-        <span role="status">An update is available.</span>
-        } }
-      </div>
-      @if (updates.result().kind === 'error') {
-      <hx-message severity="error" role="alert">
-        The update check failed. Check your connection and try again.
-      </hx-message>
-      }
-    </div>
-    } @if (selected().id === 'containers') {
-    <hx-fieldset class="section" legend="Containers view defaults">
-      <div class="group">
-        <hx-field label="Show CPU and memory">
-          <input
-            type="checkbox"
-            hx-switch
-            [checked]="settings.containers().showStats"
-            (change)="setContainerDefault('showStats', $event)"
-          />
-        </hx-field>
-        <hx-field label="Group by stack">
-          <input
-            type="checkbox"
-            hx-switch
-            [checked]="settings.containers().groupByStack"
-            (change)="setContainerDefault('groupByStack', $event)"
-          />
-        </hx-field>
-      </div>
-    </hx-fieldset>
-    } @if (selected().id === 'engine') {
-    <hx-fieldset class="section" legend="Refresh interval of the lists">
-      <div class="group">
-        @for (choice of refreshChoices; track choice.seconds) {
-        <hx-field
-          [label]="choice.label"
-          [hint]="
-            choice.seconds === 0
-              ? 'Off refreshes on engine events and the Refresh button only.'
-              : undefined
-          "
-        >
-          <input
-            type="radio"
-            hx-radio
-            name="refresh"
-            [value]="choice.seconds"
-            [checked]="settings.engine().refreshSeconds === choice.seconds"
-            (change)="chooseRefresh(choice.seconds)"
-          />
-        </hx-field>
-        }
-      </div>
-    </hx-fieldset>
-    } @if (settings.error(); as failure) {
-    <hx-message class="failure" severity="error" role="alert">
-      @if (failure.action === 'save') { The setting was not saved. Check that the settings file can
-      be written, then retry.
-      <button hx-button variant="outlined" type="button" (click)="retrySave()">Retry</button>
-      } @else { The settings could not be loaded, so the defaults apply. Restart Gantry to try
-      again. }
-    </hx-message>
-    }
-  </div>
-</section>
+@if (settings.error(); as failure) {
+<hx-message class="failure" severity="error" role="alert">
+  @if (failure.action === 'save') { The setting was not saved. Check that the settings file can be
+  written, then retry.
+  <button hx-button variant="outlined" type="button" (click)="retrySave()">Retry</button>
+  } @else { The settings could not be loaded, so the defaults apply. Restart Gantry to try again. }
+</hx-message>
+}
+<hx-settings-view [(page)]="page" [(collapsed)]="collapsed" />
+
+<ng-template #lastCheck>
+  <span role="status">
+    @switch (updates.result().kind) { @case ('none') { Not checked yet. } @case ('checking') {
+    Checking… } @case ('current') { Gantry is up to date. } @case ('available') { An update is
+    available. } }
+  </span>
+  @if (updates.result().kind === 'error') {
+  <hx-message severity="error" role="alert">
+    The update check failed. Check your connection and try again.
+  </hx-message>
+  }
+</ng-template>

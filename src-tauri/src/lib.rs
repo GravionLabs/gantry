@@ -475,11 +475,10 @@ fn open_local_port(app: tauri::AppHandle, port: u16) -> Result<(), String> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let builder = tauri::Builder::default();
-    // The updater checks only when the user asks (frontend `check()`); nothing runs at startup.
+    // Checks for and installs updates when the frontend asks. It sets tauri-plugin-updater up itself;
+    // registering that one here too is an error.
     #[cfg(desktop)]
-    let builder = builder
-        .plugin(tauri_plugin_updater::Builder::new().build())
-        .plugin(tauri_plugin_process::init());
+    let builder = builder.plugin(tauri_plugin_helix::init());
     builder
         .manage(Connections::default())
         .manage(Watches::default())

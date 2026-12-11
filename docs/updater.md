@@ -1,7 +1,7 @@
 # Auto update: release side
 
-Gantry updates itself like Nixe with [`tauri-plugin-updater`](https://v2.tauri.app/plugin/updater/) from the latest
-GitHub release. This page covers the release side: signed update packages and `latest.json`. The in-app update
+Gantry updates itself like Nixe from the latest GitHub release, with `tauri-plugin-helix` on top of
+[`tauri-plugin-updater`](https://v2.tauri.app/plugin/updater/). This page covers the release side: signed update packages and `latest.json`. The in-app update
 flow is in the status bar (below).
 
 ## What a release contains
@@ -59,8 +59,20 @@ a new pair, replace `pubkey`, update both secrets, and announce the manual insta
 
 ## Use
 
-The in-app side is the update service of `@gravionlabs/helix-desktop/tauri` (`HxUpdateService`, as in Nixe and Poimen), on
-top of `tauri-plugin-updater` and `tauri-plugin-process`.
+The in-app side is `HxUpdateService` of `@gravionlabs/helix-app` (as in Nixe and Poimen), connected to Tauri by
+[helix-tauri](https://github.com/GravionLabs/helix/blob/main/docs/HELIX-TAURI.md):
+
+| Part                                      | Where                                  | Purpose                                                                     |
+| ----------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------- |
+| `provideTauriUpdater()`                   | `provideShell()`, `src/app/core/shell` | Connects the service to the plugin; without it no update is found, silently |
+| `provideTauriAppInfo()`                   | `provideShell()`, `src/app/core/shell` | Reads the version and the channel before the app starts                     |
+| `tauri_plugin_helix::init()`              | `src-tauri/src/lib.rs`, desktop only   | Checks, installs and restarts; registers `tauri-plugin-updater` itself      |
+| `helix:allow-update-check` and `-install` | `src-tauri/capabilities/desktop.json`  | The only permissions of the plugin Gantry grants                            |
+
+Do not register `tauri_plugin_updater` in Gantry as well: the crate sets it up, and twice is an error.
+
+The crate is a Git dependency by tag (`src-tauri/Cargo.toml`). The tag and all `@gravionlabs/helix-*` packages have the
+same version; raise them together (`src/app/app.config.spec.ts` fails otherwise).
 
 - At startup the app checks once (`HxUpdateService.start()`) when Settings > Updates > "Check for updates automatically" is on (the default); there is no timer. **Check now** in the same page checks on request.
 - `<hx-status-update>` at the right of the status bar shows nothing while idle or current. While checking, when a version
@@ -69,12 +81,39 @@ top of `tauri-plugin-updater` and `tauri-plugin-process`.
 - An error names the failed step (check, install, relaunch) and offers **Try again**.
 - An RC build (identifier `dev.gravionlabs.gantry.rc`, built by a `release.yml` dispatch on a branch other than `main`
   with `src-tauri/tauri.rc.conf.json`: product name `Gantry RC`, no updater artifacts, empty endpoints) has the channel
-  `rc` (`provideShell()` in `core/shell/shell.service.ts` reads the identifier): the status bar shows the RC badge and the
+  `rc` (`provideTauriAppInfo()` reads the identifier; the crate refuses an update as well): the status bar shows the RC badge and the
   app does not check at startup. A stable install ignores pre-releases because the endpoint is `releases/latest`.
-- `src-tauri/capabilities/desktop.json` grants `updater:default` and `process:allow-restart` on Linux, macOS and Windows.
-  The plugins are registered for desktop targets only.
 
-## Manual test of the first update
+## Manual test of an update
 
-Install an older build (with the real `pubkey`) on Linux, macOS and Windows, publish a release, then check, install and
-confirm the restart shows the new version. Not done in this change: it needs a signed release.
+CI cannot run a real update, and a broken updater cannot be repaired by an update. Test it on Linux, macOS and Windows
+before a release that changes the updater. The code that runs is that of the **installed** version, so the test needs two
+signed builds with the change: the installed one and a newer one.
+
+Preparation:
+
+1. Build both versions with `--config` overlays on top of `src-tauri/tauri.release.conf.json` and the signing key
+   (`TAURI_SIGNING_PRIVATE_KEY`): the older with `"version": "0.0.1"`, the newer with `"version": "0.0.2"`. Both overlays
+   set `plugins.updater.endpoints` to the URL of a test `latest.json` (HTTPS), which names version `0.0.2`, its packages
+   and their signatures. Never publish the test `latest.json` as a GitHub release of Gantry.
+2. Install `0.0.1`: the AppImage on Linux, the `.dmg` (app moved to Applications) on macOS, the installer on Windows.
+
+On each platform:
+
+| Step                                                                         | Expected                                                  |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Start `0.0.1`                                                                | The status bar offers `0.0.2` without a click             |
+| Switch the automatic check off in Settings > Updates and restart             | The status bar stays empty                                |
+| **Check now**                                                                | `0.0.2` is offered                                        |
+| Disconnect the network, **Check now**                                        | An error with **Try again**, which works once reconnected |
+| **Install and restart**                                                      | The progress runs, the app restarts and shows `0.0.2`     |
+| **Check now** in `0.0.2`                                                     | The app is up to date                                     |
+| Replace a signature in the test `latest.json` and install again from `0.0.1` | An error; `0.0.1` keeps running                           |
+
+Also check per platform:
+
+- **Linux:** the AppImage file itself is replaced, so it must be in a writable directory.
+- **macOS:** after the restart the Dock shows one icon, and one instance runs.
+- **Windows:** the installer closes the app and starts the new version.
+
+Then install a Gantry RC build: the status bar shows the RC badge and nothing is checked at startup.

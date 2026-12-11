@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
-import { HxStatusItem } from "@gravionlabs/helix-desktop";
+import { HxStatusItem } from "@gravionlabs/helix-app/frame";
 import { HxButton, HxList, HxListRow, HxPopover } from "@gravionlabs/helix-ui";
 import { afterEach, describe, expect, it, vi } from "vitest";
 

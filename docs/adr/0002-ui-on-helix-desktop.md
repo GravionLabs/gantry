@@ -2,6 +2,9 @@
 
 - Status: Accepted (decided by the owner on 2026-11-20)
 
+> Since helix 23 the frame comes from `@gravionlabs/helix-app` and the Tauri bindings from `@gravionlabs/helix-tauri`, without
+> `@tauri-apps/plugin-updater` and `plugin-process`: see [updater.md](../updater.md).
+
 ## Context
 
 Gantry is a desktop application with the frame of an IDE: an activity bar of views, one sidebar, a content area and a status bar. The other GravionLabs desktop applications (nixe, poimen) build that frame on the own design system Helix: `@gravionlabs/helix-desktop` for the frame and `@gravionlabs/helix-ui` for the components and the theme. helix ADR 0005, which defines the package, is still Proposed.

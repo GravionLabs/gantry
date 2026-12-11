@@ -1,4 +1,4 @@
-import type { HelixView } from "@gravionlabs/helix-desktop";
+import type { HelixView } from "@gravionlabs/helix-app";
 
 /** One entry of the activity bar; the content of a view is supplied by its feature, an empty state until then. */
 export interface GantryView extends HelixView {
@@ -73,7 +73,7 @@ export const VIEWS: readonly GantryView[] = [
     icon: "settings",
     placement: "sidebar",
     position: "bottom",
-    description: "Appearance, updates, containers and engine settings.",
+    description: "Appearance, updates, containers, engine and general settings.",
   },
 ];
 

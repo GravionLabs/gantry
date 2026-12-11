@@ -1,61 +1,66 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from "@angular/core";
 import {
-  HxButton,
-  HxField,
-  HxFieldset,
-  HxList,
-  HxListRow,
-  HxMessage,
-  HxRadio,
-  HxSwitch,
-} from "@gravionlabs/helix-ui";
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  type TemplateRef,
+  ViewChild,
+  effect,
+  inject,
+  signal,
+} from "@angular/core";
+import {
+  HX_SETTINGS_GROUP_GENERAL,
+  type HxSettingItem,
+  HxSettingsRegistry,
+  HxSettingsView,
+} from "@gravionlabs/helix-app";
+import { HxButton, HxMessage } from "@gravionlabs/helix-ui";
 
-import {
-  REFRESH_INTERVALS,
-  THEMES,
-  type RefreshInterval,
-  type Theme,
-} from "../core/settings/settings-core";
 import { SettingsService } from "../core/settings/settings.service";
-import { GantryAppearanceStore } from "../core/settings/appearance-store";
 import { UpdateSettings } from "../core/settings/updates";
-import {
-  SETTINGS_CATEGORIES,
-  readSelectedCategory,
-  resolveCategory,
-  writeSelectedCategory,
-} from "./settings-categories";
+import { readSettingsUiState, writeSettingsUiState } from "./settings-ui-state";
 
-/** The Settings view: a category list with one page per category. */
+const RC_NOTE = "This is a release candidate build. It does not check for updates automatically.";
+
+/**
+ * The Settings view: hosts `hx-settings-view` and registers the Updates page, whose "Last check" it renders. The
+ * other pages are registered by `provideGantrySettings`.
+ */
 @Component({
   selector: "app-settings-view",
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [HxButton, HxField, HxFieldset, HxList, HxListRow, HxMessage, HxRadio, HxSwitch],
+  imports: [HxButton, HxMessage, HxSettingsView],
   templateUrl: "./settings-view.html",
   styleUrl: "./settings-view.css",
 })
 export class SettingsView {
   protected readonly settings = inject(SettingsService);
   protected readonly updates = inject(UpdateSettings);
-  private readonly appearance = inject(GantryAppearanceStore);
-  protected readonly themeChoices = THEMES.map((id) => ({
-    id,
-    label: id[0].toUpperCase() + id.slice(1),
-  }));
-  protected readonly refreshChoices = REFRESH_INTERVALS.map((seconds) => ({
-    seconds,
-    label: seconds === 0 ? "Off" : `${seconds} s`,
-  }));
-  protected readonly categories = SETTINGS_CATEGORIES;
-  protected readonly selectedId = signal(readSelectedCategory(localStorage));
-  protected readonly selected = computed(
-    () => this.categories.find((c) => c.id === this.selectedId()) ?? this.categories[0],
-  );
+  /** Static: `hx-settings-view` reads the sections in the first render. */
+  @ViewChild("lastCheck", { static: true }) private readonly lastCheck!: TemplateRef<unknown>;
 
-  protected select(id: string): void {
-    const resolved = resolveCategory(id);
-    this.selectedId.set(resolved);
-    writeSelectedCategory(localStorage, resolved);
+  private readonly stored = readSettingsUiState(localStorage);
+  protected readonly page = signal(this.stored.page);
+  protected readonly collapsed = signal(this.stored.collapsed);
+
+  constructor() {
+    const unregister = inject(HxSettingsRegistry).registerPage({
+      id: "updates",
+      group: HX_SETTINGS_GROUP_GENERAL,
+      title: "Updates",
+      sections: () => [
+        {
+          id: "updates",
+          title: "Updates",
+          items: [this.automaticCheck(), this.checkNow(), this.lastCheckItem()],
+        },
+      ],
+    });
+    inject(DestroyRef).onDestroy(unregister);
+
+    effect(() =>
+      writeSettingsUiState(localStorage, { page: this.page(), collapsed: this.collapsed() }),
+    );
   }
 
   /** Writes the settings as they are shown once more. */
@@ -63,23 +68,43 @@ export class SettingsView {
     void this.settings.update((current) => current);
   }
 
-  protected setAutoCheck(event: Event): void {
-    void this.updates.setAutoCheck((event.target as HTMLInputElement).checked);
+  private automaticCheck(): HxSettingItem {
+    if (this.updates.isRc) {
+      return {
+        id: "autoCheck",
+        kind: "readonly",
+        label: "Automatic check",
+        description: RC_NOTE,
+        value: () => "Off",
+      };
+    }
+    return {
+      id: "autoCheck",
+      kind: "toggle",
+      label: "Check for updates automatically",
+      get: () => this.settings.updates().autoCheck,
+      set: (value) => this.updates.setAutoCheck(value),
+    };
   }
 
-  protected setContainerDefault(key: "showStats" | "groupByStack", event: Event): void {
-    const value = (event.target as HTMLInputElement).checked;
-    void this.settings.update((current) => ({
-      ...current,
-      containers: { ...current.containers, [key]: value },
-    }));
+  private checkNow(): HxSettingItem {
+    return {
+      id: "checkNow",
+      kind: "action",
+      label: "Check now",
+      buttonLabel: "Check now",
+      disabled: () => this.updates.result().kind === "checking",
+      run: () => this.updates.checkNow(),
+    };
   }
 
-  protected chooseRefresh(refreshSeconds: RefreshInterval): void {
-    void this.settings.update((current) => ({ ...current, engine: { refreshSeconds } }));
-  }
-
-  protected chooseTheme(theme: Theme): void {
-    void this.appearance.setMode(theme);
+  private lastCheckItem(): HxSettingItem {
+    return {
+      id: "lastCheck",
+      kind: "custom",
+      label: "Last check",
+      keywords: ["update", "version", "check"],
+      template: this.lastCheck,
+    };
   }
 }

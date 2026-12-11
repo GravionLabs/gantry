@@ -1,64 +1,12 @@
+/* The helix settings view fills the view and scrolls its own panes. */
 :host {
-  display: block;
-  height: 100%;
-  width: 100%;
-  overflow: hidden;
-}
-.settings {
   display: flex;
+  flex-direction: column;
   height: 100%;
-}
-.categories {
-  flex: 0 0 13rem;
-  box-sizing: border-box;
-  padding: var(--h-space-3);
-  border-right: 1px solid var(--h-content-border-color);
-  overflow: auto;
-}
-.categories h1 {
-  margin: 0 0 var(--h-space-2);
-  font-size: var(--h-font-size-lg);
-  font-weight: 600;
-}
-.page {
-  flex: 1;
-  box-sizing: border-box;
-  padding: var(--h-space-3) var(--h-space-5);
-  overflow: auto;
-}
-.page h2 {
-  margin: 0;
-  font-size: var(--h-font-size-lg);
-  font-weight: 600;
-}
-.hint {
-  color: var(--h-text-muted-color);
+  min-height: 0;
+  overflow: hidden;
 }
 .failure {
   display: block;
-  margin-top: var(--h-space-4);
-}
-.section {
-  margin-top: var(--h-space-4);
-}
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--h-space-4);
-}
-.updates {
-  margin: var(--h-space-4) 0 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--h-space-4);
-}
-.check-now {
-  display: flex;
-  align-items: center;
-  gap: var(--h-space-3);
-}
-.note {
-  margin: 0;
-  color: var(--h-text-muted-color);
+  margin: var(--h-space-3);
 }

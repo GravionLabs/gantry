@@ -1273,10 +1273,9 @@ dependencies = [
  "tauri",
  "tauri-build",
  "tauri-plugin-dialog",
+ "tauri-plugin-helix",
  "tauri-plugin-opener",
- "tauri-plugin-process",
  "tauri-plugin-store",
- "tauri-plugin-updater",
 ]
 
 [[package]]
@@ -4328,6 +4327,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "tauri-plugin-helix"
+version = "23.1.2"
+source = "git+https://github.com/GravionLabs/helix?tag=v23.1.2#e4889493f3302f2710881de7c28615143c3c7d7b"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-plugin",
+ "tauri-plugin-updater",
+]
+
+[[package]]
 name = "tauri-plugin-opener"
 version = "2.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4347,16 +4358,6 @@ dependencies = [
  "url",
  "windows",
  "zbus",
-]
-
-[[package]]
-name = "tauri-plugin-process"
-version = "2.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "74ae3d8549ae564c0397377373e262f340908eb23a5b9fbe03f2a00007dc0038"
-dependencies = [
- "tauri",
- "tauri-plugin",
 ]
 
 [[package]]

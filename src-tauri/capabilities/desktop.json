@@ -4,5 +4,5 @@
   "description": "Update check, install and restart of the desktop app",
   "windows": ["main"],
   "platforms": ["macOS", "windows", "linux"],
-  "permissions": ["updater:default", "process:allow-restart"]
+  "permissions": ["helix:allow-update-check", "helix:allow-update-install"]
 }

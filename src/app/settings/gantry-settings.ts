@@ -5,7 +5,7 @@ import {
   makeEnvironmentProviders,
   provideEnvironmentInitializer,
 } from "@angular/core";
-import { HxSettingsRegistry, provideHxSettings } from "@gravionlabs/helix-desktop";
+import { HxSettingsRegistry, provideHxSettings } from "@gravionlabs/helix-app";
 
 import { GantryAppearanceStore } from "../core/settings/appearance-store";
 import {

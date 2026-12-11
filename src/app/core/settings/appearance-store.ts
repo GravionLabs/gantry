@@ -1,5 +1,5 @@
 import { Injectable, computed, inject } from "@angular/core";
-import { type HxAppearanceStore } from "@gravionlabs/helix-desktop";
+import { type HxAppearanceStore } from "@gravionlabs/helix-app";
 
 import {
   type AppSettings,

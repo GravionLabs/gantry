@@ -1,11 +1,7 @@
 // @vitest-environment happy-dom
 import { TestBed } from "@angular/core/testing";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
-import {
-  type HxSettingItem,
-  HxSettingsRegistry,
-  hxFilterSettings,
-} from "@gravionlabs/helix-desktop";
+import { type HxSettingItem, HxSettingsRegistry, hxFilterSettings } from "@gravionlabs/helix-app";
 import { provideHxTheme } from "@gravionlabs/helix-ui";
 import { afterEach, describe, expect, it, vi } from "vitest";
 

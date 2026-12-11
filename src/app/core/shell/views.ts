@@ -1,4 +1,4 @@
-import type { HelixView } from "@gravionlabs/helix-desktop";
+import type { HelixView } from "@gravionlabs/helix-app";
 
 /** One entry of the activity bar; the content of a view is supplied by its feature, an empty state until then. */
 export interface GantryView extends HelixView {

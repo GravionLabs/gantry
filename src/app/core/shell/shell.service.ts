@@ -6,38 +6,32 @@ import {
   makeEnvironmentProviders,
   signal,
 } from "@angular/core";
+import { HX_APP_INFO } from "@gravionlabs/helix-app";
 import type { HxActivityBarItem } from "@gravionlabs/helix-app/frame";
 import {
-  HX_APP_INFO,
-  provideHxAppInfo,
   providePlatform,
-  readTauriVersion,
-} from "@gravionlabs/helix-app/tauri";
+  provideTauriAppInfo,
+  provideTauriUpdater,
+} from "@gravionlabs/helix-tauri";
 
 import { containerPath } from "../containers";
 import { GantryView, VIEWS, findView, resolveView } from "./views";
 
 /**
- * Sets `data-platform` on the root element and provides the app version. This is the only place that
- * imports `@gravionlabs/helix-app/tauri`; outside Tauri the platform is `web` and the version a fallback.
+ * Sets `data-platform` on the root element, lets `HxUpdateService` update the app and provides the app
+ * version and channel (`rc` for the identifier of the RC build, `dev.gravionlabs.gantry.rc`). This is the
+ * only place that imports `@gravionlabs/helix-tauri`; outside Tauri the platform is `web`, the version a
+ * fallback and no update is ever found.
+ *
+ * The version and channel are read in an app initializer. The check at startup runs when `App` starts,
+ * which Angular does after the initializers, so an RC build is never taken for a stable one.
  */
-export async function provideShell(): Promise<EnvironmentProviders> {
-  const version = await readTauriVersion("0.0.0");
-  const channel = (await readTauriIdentifier()).endsWith(RC_IDENTIFIER_SUFFIX) ? "rc" : undefined;
-  return makeEnvironmentProviders([providePlatform(), provideHxAppInfo({ version, channel })]);
-}
-
-/** The identifier of the RC build is `dev.gravionlabs.gantry.rc`; it installs next to the stable app. */
-export const RC_IDENTIFIER_SUFFIX = ".rc";
-
-/** The bundle identifier from Tauri; empty outside Tauri. */
-async function readTauriIdentifier(): Promise<string> {
-  try {
-    const { getIdentifier } = await import("@tauri-apps/api/app");
-    return await getIdentifier();
-  } catch {
-    return "";
-  }
+export function provideShell(): EnvironmentProviders {
+  return makeEnvironmentProviders([
+    providePlatform(),
+    provideTauriUpdater(),
+    provideTauriAppInfo({ fallbackVersion: "0.0.0" }),
+  ]);
 }
 
 /**
@@ -89,5 +83,6 @@ export class ShellService {
   }
 }
 
-// Re-exported so that no file outside core/shell imports the /tauri entry.
-export { HxStatusAppVersion, HxStatusUpdate, HxUpdateService } from "@gravionlabs/helix-app/tauri";
+// Re-exported so that the rest of the app takes the update symbols from one place.
+export { HxUpdateService } from "@gravionlabs/helix-app";
+export { HxStatusAppVersion, HxStatusUpdate } from "@gravionlabs/helix-app/frame";

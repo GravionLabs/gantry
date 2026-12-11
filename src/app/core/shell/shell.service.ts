@@ -6,20 +6,20 @@ import {
   makeEnvironmentProviders,
   signal,
 } from "@angular/core";
-import type { HxActivityBarItem } from "@gravionlabs/helix-desktop";
+import type { HxActivityBarItem } from "@gravionlabs/helix-app/frame";
 import {
   HX_APP_INFO,
   provideHxAppInfo,
   providePlatform,
   readTauriVersion,
-} from "@gravionlabs/helix-desktop/tauri";
+} from "@gravionlabs/helix-app/tauri";
 
 import { containerPath } from "../containers";
 import { GantryView, VIEWS, findView, resolveView } from "./views";
 
 /**
  * Sets `data-platform` on the root element and provides the app version. This is the only place that
- * imports `@gravionlabs/helix-desktop/tauri`; outside Tauri the platform is `web` and the version a fallback.
+ * imports `@gravionlabs/helix-app/tauri`; outside Tauri the platform is `web` and the version a fallback.
  */
 export async function provideShell(): Promise<EnvironmentProviders> {
   const version = await readTauriVersion("0.0.0");
@@ -90,8 +90,4 @@ export class ShellService {
 }
 
 // Re-exported so that no file outside core/shell imports the /tauri entry.
-export {
-  HxStatusAppVersion,
-  HxStatusUpdate,
-  HxUpdateService,
-} from "@gravionlabs/helix-desktop/tauri";
+export { HxStatusAppVersion, HxStatusUpdate, HxUpdateService } from "@gravionlabs/helix-app/tauri";

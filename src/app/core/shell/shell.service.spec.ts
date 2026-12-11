@@ -1,5 +1,5 @@
 import { Injector } from "@angular/core";
-import { HX_APP_INFO } from "@gravionlabs/helix-desktop/tauri";
+import { HX_APP_INFO } from "@gravionlabs/helix-app/tauri";
 import { describe, expect, it, vi } from "vitest";
 
 import { ShellService } from "./shell.service";
@@ -67,7 +67,7 @@ describe("ShellService container route", () => {
 describe("provideShell", () => {
   it("reports the RC channel for an identifier ending in .rc", async () => {
     vi.resetModules();
-    vi.doMock("@gravionlabs/helix-desktop/tauri", async (orig) => ({
+    vi.doMock("@gravionlabs/helix-app/tauri", async (orig) => ({
       ...(await orig<object>()),
       readTauriVersion: async () => "0.0.7",
       providePlatform: () => [],

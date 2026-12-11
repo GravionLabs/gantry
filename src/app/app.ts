@@ -18,7 +18,7 @@ import {
   HxAppShell,
   HxStatusBar,
   HxStatusItem,
-} from "@gravionlabs/helix-desktop";
+} from "@gravionlabs/helix-app/frame";
 
 import { HxButton, HxConfirmDialog, HxList, HxListRow, HxPopover } from "@gravionlabs/helix-ui";
 

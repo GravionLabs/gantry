@@ -59,7 +59,7 @@ a new pair, replace `pubkey`, update both secrets, and announce the manual insta
 
 ## Use
 
-The in-app side is the update service of `@gravionlabs/helix-desktop/tauri` (`HxUpdateService`, as in Nixe and Poimen), on
+The in-app side is the update service of `@gravionlabs/helix-app/tauri` (`HxUpdateService`, as in Nixe and Poimen), on
 top of `tauri-plugin-updater` and `tauri-plugin-process`.
 
 - At startup the app checks once (`HxUpdateService.start()`) when Settings > Updates > "Check for updates automatically" is on (the default); there is no timer. **Check now** in the same page checks on request.

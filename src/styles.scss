@@ -5,12 +5,12 @@
   --gantry-container: #2bb3c0;
   --h-primary-color: var(--gantry-accent);
   --h-primary-contrast-color: #1a1300;
-  // The error tone of the status bar (unreachable endpoint). helix-desktop falls back to the muted --h-red-700.
+  // The error tone of the status bar (unreachable endpoint). helix-app falls back to the muted --h-red-700.
   --h-error-color: #b91c1c;
 }
 
 // The helix components size themselves in rem, so the root font size sets the density of the whole content area.
-// 13px matches the desktop chrome of helix-desktop (10px to 12px) instead of the 16px default of the web view. It is
+// 13px matches the desktop chrome of helix-app (10px to 12px) instead of the 16px default of the web view. It is
 // the default of the UI font size setting, which helix writes inline on <html> and so wins over this rule.
 html {
   font-size: 13px;

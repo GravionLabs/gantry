@@ -6,7 +6,7 @@ import {
   HX_SETTINGS_GROUP_GENERAL,
   HX_SETTINGS_PAGE_APPEARANCE,
   HxSettingsRegistry,
-} from "@gravionlabs/helix-desktop";
+} from "@gravionlabs/helix-app";
 import { HxTheme, provideHxTheme } from "@gravionlabs/helix-ui";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 

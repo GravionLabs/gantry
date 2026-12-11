@@ -7,6 +7,14 @@
   --h-primary-contrast-color: #1a1300;
   // The error tone of the status bar (unreachable endpoint). helix-app falls back to the muted --h-red-700.
   --h-error-color: #b91c1c;
+  // The scrollbars of helix-app's frame.css, set close to the native ones of the web view: full width here, the
+  // dark colors below.
+  --h-scrollbar-width: auto;
+}
+
+.app-dark {
+  --h-scrollbar-thumb-color: var(--h-surface-400);
+  --h-scrollbar-track-color: var(--h-surface-800);
 }
 
 // The helix components size themselves in rem, so the root font size sets the density of the whole content area.

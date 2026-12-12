@@ -18,3 +18,14 @@ a.btn {
 .x.btn-link {
   margin: 0;
 }
+
+/* The other color functions and an unknown token (#195); a known token and an unknown one with a fallback pass. */
+.colors {
+  color: oklch(70% 0.1 200);
+  background: hwb(0 0% 0%);
+  border-color: lab(50% 0 0);
+  outline-color: lch(50% 0 0);
+  caret-color: oklab(50% 0 0);
+  padding: var(--h-nope);
+  margin: var(--h-space-2) var(--h-nope-either, 0);
+}

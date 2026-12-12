@@ -24,7 +24,7 @@
   width: 16rem;
 }
 .mono {
-  font-family: var(--helix-font-mono, monospace);
+  font-family: var(--h-font-family-mono);
 }
 .empty {
   margin: 0;

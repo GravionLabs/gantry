@@ -20,7 +20,7 @@
   background: var(--h-surface-hover);
 }
 .grid ::ng-deep .mono {
-  font-family: var(--helix-font-mono, monospace);
+  font-family: var(--h-font-family-mono);
 }
 .head {
   display: flex;
@@ -59,7 +59,7 @@ h2 {
   color: var(--h-text-muted-color);
 }
 .mono {
-  font-family: var(--helix-font-mono, monospace);
+  font-family: var(--h-font-family-mono);
 }
 .actions {
   display: grid;

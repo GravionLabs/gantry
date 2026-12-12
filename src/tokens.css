@@ -1,0 +1,23 @@
+/*
+ * Gantry tokens: the accent (amber) and the container colour (teal). They refine the helix tokens; light and dark follow
+ * the system through HxTheme, which sets `.app-dark` on <html>. This is the one stylesheet with literal colors
+ * (allowlisted in scripts/lint/helix-allow.json); src/styles.scss and the components read the tokens.
+ */
+:root {
+  --gantry-accent: #f2a900;
+  --gantry-container: #2bb3c0;
+  --h-primary-color: var(--gantry-accent);
+  --h-primary-contrast-color: #1a1300;
+  /* The error tone of the status bar (unreachable endpoint). helix-app falls back to the muted --h-red-700. */
+  --h-error-color: #b91c1c;
+  /*
+   * The scrollbars of helix-app's frame.css, set close to the native ones of the web view: full width here, the dark
+   * colors below.
+   */
+  --h-scrollbar-width: auto;
+}
+
+.app-dark {
+  --h-scrollbar-thumb-color: var(--h-surface-400);
+  --h-scrollbar-track-color: var(--h-surface-800);
+}

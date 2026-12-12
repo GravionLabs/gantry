@@ -9,7 +9,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideShell(),
     // settings.json keeps the theme (System by default), so HxTheme remembers nothing; the primary scale is amber,
-    // the Gantry tokens refine it in styles.scss.
+    // the Gantry tokens refine it in tokens.css.
     provideHxTheme({ storageKey: null, primary: "amber" }),
     provideGantrySettings(),
   ],

@@ -4,6 +4,7 @@ import { helixAllow as eslintAllow } from "@gravionlabs/helix-lint/eslint";
 import { helixAllow as stylelintAllow } from "@gravionlabs/helix-lint/stylelint";
 import stylelint from "stylelint";
 import { describe, expect, it } from "vitest";
+import stylelintConfig from "../../stylelint.config.mjs";
 
 /**
  * `src/testing/lint-probe/` holds deliberate violations of the helix-lint preset (#159), left out
@@ -73,8 +74,27 @@ describe("lint probe", () => {
           "selector-disallowed-list 12",
           "selector-disallowed-list 15",
           "selector-disallowed-list 18",
+          "function-disallowed-list 24",
+          "function-disallowed-list 25",
+          "function-disallowed-list 26",
+          "function-disallowed-list 27",
+          "function-disallowed-list 28",
+          "no-unknown-custom-properties 29",
         ].sort(),
       );
+    },
+    TIMEOUT,
+  );
+
+  it(
+    "Stylelint reads SCSS and reports the hex color and the styled native control in it",
+    async () => {
+      const { results } = await stylelint.lint({ files: `${PROBE}/probe.scss`, ignorePath: [] });
+      expect(results[0].parseErrors).toEqual([]);
+      expect(results[0].warnings.map((w) => `${w.rule} ${w.line}`).sort()).toEqual([
+        "color-no-hex 5",
+        "selector-disallowed-list 8",
+      ]);
     },
     TIMEOUT,
   );
@@ -109,4 +129,32 @@ describe("lint probe", () => {
     expect(() => eslintAllow(bare)).toThrow(/reason/);
     expect(() => stylelintAllow(bare)).toThrow(/reason/);
   });
+
+  it(
+    "every allowlist entry suppresses a finding: without it, its rule reports in its file",
+    async () => {
+      const allow = JSON.parse(readFileSync("scripts/lint/helix-allow.json", "utf8")) as AllowFile;
+      for (const entry of allow.stylelint) {
+        const overrides = stylelintConfig.overrides.filter(
+          (o) => !(o.files.join() === entry.files.join() && o.rules?.[entry.rules[0]] === null),
+        );
+        expect(overrides).toHaveLength(stylelintConfig.overrides.length - 1);
+        const { results } = await stylelint.lint({
+          files: entry.files,
+          config: { ...stylelintConfig, overrides },
+          configBasedir: process.cwd(),
+        });
+        const rules = results[0].warnings.map((w) => w.rule);
+        expect(rules, `${entry.files[0]} ${entry.rules[0]}`).toContain(entry.rules[0]);
+      }
+      for (const entry of allow.eslint) {
+        const [result] = await new ESLint({
+          overrideConfig: { files: entry.files, rules: { [entry.rules[0]]: "error" } },
+        }).lintFiles(entry.files);
+        const rules = result.messages.map((m) => m.ruleId);
+        expect(rules, `${entry.files[0]} ${entry.rules[0]}`).toContain(entry.rules[0]);
+      }
+    },
+    TIMEOUT,
+  );
 });

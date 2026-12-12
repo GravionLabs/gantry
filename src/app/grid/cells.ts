@@ -146,7 +146,7 @@ export class ContainerStateCell implements ICellRendererAngularComp {
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      font-family: var(--helix-font-mono, monospace);
+      font-family: var(--h-font-family-mono);
       font-size: var(--h-font-size-sm);
     }
     .port {

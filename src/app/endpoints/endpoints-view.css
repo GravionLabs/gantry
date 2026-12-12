@@ -31,7 +31,7 @@
   flex-wrap: wrap;
 }
 .address {
-  font-family: var(--helix-font-mono, monospace);
+  font-family: var(--h-font-family-mono);
 }
 .active {
   color: var(--h-text-muted-color);

@@ -55,7 +55,7 @@
   min-height: 12rem;
 }
 .grid ::ng-deep .mono {
-  font-family: var(--helix-font-mono, monospace);
+  font-family: var(--h-font-family-mono);
 }
 .grid ::ng-deep .dangling {
   color: var(--h-text-muted-color);
@@ -65,7 +65,7 @@
   font-weight: 500;
 }
 .mono {
-  font-family: var(--helix-font-mono, monospace);
+  font-family: var(--h-font-family-mono);
 }
 .state {
   margin: 2rem 0;

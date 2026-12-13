@@ -1,20 +1,25 @@
 {
-  "comment": "Exceptions to the helix-lint preset (#159). Every entry needs `files` (file paths, no globs), `rules` and a `reason`; helixAllow throws without one and so fails `pnpm lint`. One entry per file and rule. Stylelint rules and `helix/no-raw-control` are listed under their own key.",
+  "comment": "Exceptions to the helix-lint preset (#159). Every entry needs `files` (file paths, no globs), `rules` and a `reason`; helixAllow throws without one and so fails `pnpm lint`. One entry per file and rule; an entry that suppresses nothing fails src/testing/lint-probe.spec.ts. Stylelint rules and `helix/no-raw-control` are listed under their own key.",
   "stylelint": [
+    {
+      "files": ["src/tokens.css"],
+      "rules": ["color-no-hex"],
+      "reason": "The Gantry brand colors (amber accent, teal container) and the status bar error tone are literals by nature; this is the one stylesheet that defines them as tokens, everything else reads the tokens"
+    },
+    {
+      "files": ["src/styles.scss"],
+      "rules": ["declaration-property-value-allowed-list"],
+      "reason": "The root font size of 13px sets the rem density of every helix component; the type scale tokens are in rem and so cannot define it (docs/STYLEGUIDE.md, Deviations)"
+    },
     {
       "files": ["src/app/containers/container-logs.css"],
       "rules": ["color-no-hex"],
-      "reason": "The log viewer is a dark surface in light and dark theme with an ANSI palette per color class; Helix has no tokens for it (docs/STYLEGUIDE.md, Deviations)"
+      "reason": "The ANSI palette of the log viewer (a color class per palette entry), the stderr red and the search highlight on the dark log surface; Helix has no tokens for them (docs/STYLEGUIDE.md, Deviations)"
     },
     {
       "files": ["src/app/containers/container-logs.css"],
       "rules": ["function-disallowed-list"],
       "reason": "The stderr line background is a translucent tint of the literal stderr red on the dark log surface; a Helix token would change with the theme"
-    },
-    {
-      "files": ["src/app/containers/terminal-session.css"],
-      "rules": ["color-no-hex"],
-      "reason": "The terminal is a dark surface in light and dark theme (xterm theme set in TypeScript); Helix has no token for it (docs/STYLEGUIDE.md, Deviations)"
     }
   ],
   "eslint": []

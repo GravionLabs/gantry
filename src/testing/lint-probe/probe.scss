@@ -1,0 +1,10 @@
+// Lint probe (#195): the global stylesheet is SCSS; a hex color and a styled native control in it are reported.
+$probe: 1;
+
+.probe {
+  color: #123456;
+}
+
+button {
+  margin: 0;
+}

@@ -5,7 +5,7 @@
   height: 60vh;
   min-height: 12rem;
   padding: var(--h-space-1);
-  background: #111;
+  background: var(--h-neutral-900);
   border: 1px solid var(--h-content-border-color);
 }
 .notice {

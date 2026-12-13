@@ -30,6 +30,7 @@
               "node_modules/@gravionlabs/helix-app/styles.css",
               "node_modules/@gravionlabs/helix-app/frame.css",
               "node_modules/@xterm/xterm/css/xterm.css",
+              "src/tokens.css",
               "src/styles.scss"
             ]
           },

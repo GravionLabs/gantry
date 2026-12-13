@@ -45,10 +45,10 @@
   min-height: 12rem;
 }
 .grid ::ng-deep .mono {
-  font-family: var(--helix-font-mono, monospace);
+  font-family: var(--h-font-family-mono);
 }
 .mono {
-  font-family: var(--helix-font-mono, monospace);
+  font-family: var(--h-font-family-mono);
 }
 .state {
   margin: var(--h-space-8) 0;

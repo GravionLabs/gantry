@@ -1,6 +1,7 @@
 # ADR 0004: Lint and format with oxlint and oxfmt
 
 - Status: Accepted (decided by the owner on 2026-11-20)
+- Amended by [ADR 0006](0006-eslint-for-templates-and-helix-lint.md): ESLint lints the Angular templates.
 - Date: 2026-11-20
 - Issues: #38
 

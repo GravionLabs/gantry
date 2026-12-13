@@ -38,8 +38,8 @@
   height: 60vh;
   min-height: 12rem;
   border: 1px solid var(--h-content-border-color);
-  background: #111;
-  color: #ddd;
+  background: var(--h-neutral-900);
+  color: var(--h-neutral-300);
 }
 .mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -76,7 +76,7 @@
   display: grid;
   place-items: center;
   margin: 0;
-  color: #999;
+  color: var(--h-neutral-400);
   pointer-events: none;
 }
 .resume {
@@ -103,10 +103,10 @@
 }
 
 .ansi-fg-0 {
-  color: #1c1c1c;
+  color: var(--h-neutral-900);
 }
 .ansi-bg-0 {
-  background-color: #1c1c1c;
+  background-color: var(--h-neutral-900);
 }
 .ansi-fg-1 {
   color: #cd3131;

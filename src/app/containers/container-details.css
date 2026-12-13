@@ -69,7 +69,7 @@
   overflow-wrap: anywhere;
 }
 .mono {
-  font-family: var(--helix-font-mono, monospace);
+  font-family: var(--h-font-family-mono);
 }
 .raw {
   margin: 0;

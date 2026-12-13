@@ -5,5 +5,8 @@
       "platforms": ["Linux"],
       "template": ".github/release-test.md"
     }
+  },
+  "deliver": {
+    "mergeProtected": true
   }
 }

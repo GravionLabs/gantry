@@ -50,3 +50,6 @@ Thumbs.db
 *.sqlite-journal
 
 .postcss-angular/
+
+# Screenshots of a change, for its pull request
+.agents/proof/

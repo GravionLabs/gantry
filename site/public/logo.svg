@@ -1,0 +1,27 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22436b"/>
+      <stop offset="1" stop-color="#0e1b2e"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- crane beam with its shaded lower edge and the trolley -->
+  <rect x="48" y="92" width="416" height="52" rx="12" fill="#f7b928"/>
+  <rect x="48" y="134" width="416" height="10" fill="#c98a00"/>
+  <rect x="310" y="144" width="84" height="24" rx="6" fill="#c98a00"/>
+
+  <!-- three running containers -->
+  <rect x="72" y="188" width="176" height="112" rx="17" fill="#3cc7d4"/>
+  <circle cx="107" cy="223" r="15" fill="#eafff4"/>
+  <rect x="264" y="188" width="176" height="112" rx="17" fill="#3cc7d4"/>
+  <circle cx="299" cy="223" r="15" fill="#eafff4"/>
+  <rect x="72" y="316" width="176" height="112" rx="17" fill="#3cc7d4"/>
+  <circle cx="107" cy="351" r="15" fill="#eafff4"/>
+
+  <!-- one stopped container -->
+  <rect x="264" y="316" width="176" height="112" rx="17" fill="#3a5578"/>
+  <circle cx="299" cy="351" r="15" fill="#6f86a6"/>
+</svg>

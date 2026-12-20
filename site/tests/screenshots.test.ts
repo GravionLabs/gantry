@@ -8,7 +8,8 @@ const pages = [
   "README.md",
   ...readdirSync(join(root, "site"), { recursive: true, encoding: "utf8" })
     .filter((f) => /\.(md|mdx|astro|html)$/.test(f))
-    .filter((f) => !/(^|[\\/])(node_modules|dist|\.astro)[\\/]/.test(f))
+    // Also the folder `.astro` of a build itself, which ends like a page.
+    .filter((f) => !/(^|[\\/])(node_modules|dist|\.astro)([\\/]|$)/.test(f))
     .map((f) => `site/${f}`),
 ];
 

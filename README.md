@@ -22,6 +22,8 @@ Gantry is a client only. It connects to an engine you already run:
 
 ## Documentation
 
+[Website](https://gravionlabs.github.io/gantry/): what Gantry does, with screenshots, and the first steps. Its sources are in `site/` (`pnpm --dir site dev`).
+
 [User guide](docs/user-guide.md): install Gantry, set up an engine on Linux, macOS and Windows, connect to remote hosts over SSH and fix common problems.
 
 ## Development

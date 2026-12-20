@@ -1,0 +1,13 @@
+/* The browser demo (#246): the `@tauri-apps/*` modules the app imports are replaced by the stand-ins in `src/demo/tauri/`. */
+{
+  "extends": "./tsconfig.app.json",
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts", "src/testing/lint-probe/**"],
+  "compilerOptions": {
+    "paths": {
+      "@tauri-apps/api/core": ["./src/demo/tauri/core.ts"],
+      "@tauri-apps/plugin-dialog": ["./src/demo/tauri/dialog.ts"],
+      "@tauri-apps/plugin-store": ["./src/demo/tauri/store.ts"]
+    }
+  }
+}

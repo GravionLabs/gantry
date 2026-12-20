@@ -10,6 +10,11 @@ CSP problem shows up while developing and not only in the installers (#96). Only
 change `devCsp` the same way. Tauri does not rewrite assets the dev server serves, so
 `dangerousDisableAssetCspModification` has no effect there; the CSP header itself still applies.
 
+`pnpm start:demo` runs the app in a plain browser with sample data and no Tauri or engine, for screenshots and a
+demo. `tsconfig.demo.json` swaps the `@tauri-apps/*` modules for the stand-ins in `src/demo/`. A new command needs
+an answer in `src/demo/answers.ts` or an entry in `NOT_IN_DEMO` there (commands that change the engine); a command
+without an answer is recorded in `window.__demoFailures`.
+
 ## Release flow
 
 1. Work is integrated on `release/next` through one pull request per PBI.

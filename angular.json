@@ -54,6 +54,13 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "demo": {
+              "tsConfig": "tsconfig.demo.json",
+              "outputPath": "dist/gantry-demo",
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
             }
           },
           "defaultConfiguration": "production"
@@ -69,6 +76,9 @@
             },
             "development": {
               "buildTarget": "gantry:build:development"
+            },
+            "demo": {
+              "buildTarget": "gantry:build:demo"
             }
           },
           "defaultConfiguration": "development"

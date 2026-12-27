@@ -1,6 +1,6 @@
 # Contributing
 
-Read [AGENTS.md](AGENTS.md) first: architecture, rules, verify commands and the issue and PR conventions.
+Read [AGENTS.md](AGENTS.md) first: architecture rules, verify commands and the branch and PR conventions.
 
 ## Development
 

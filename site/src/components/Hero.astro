@@ -1,0 +1,18 @@
+---
+// The home hero: the theme's showcase hero with the container list of the app, one picture per theme,
+// as wide media in a window frame. The pictures are served under the base of the site, which the front
+// matter cannot know, so the html is set here.
+import ThemeHero from "@gravionlabs/helix-starlight/components/Hero.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const { data } = Astro.locals.starlightRoute.entry;
+const shot = (file: string, hiddenIn: "light" | "dark") =>
+  `<img class="${hiddenIn}:sl-hidden" src="${base}/screenshots/${file}" ` +
+  `alt="The container list of Gantry" width="1280" height="800" loading="eager" decoding="async">`;
+if (data.hero) {
+  const html = shot("containers-light.png", "dark") + shot("containers-dark.png", "light");
+  data.hero = { ...data.hero, image: { html } };
+}
+---
+
+<ThemeHero />

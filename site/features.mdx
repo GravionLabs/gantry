@@ -1,0 +1,56 @@
+---
+title: Features
+description: Containers, Compose stacks, images, volumes, networks, cleanup and remote hosts in Gantry.
+---
+
+import Screenshot from "./src/components/Screenshot.astro";
+
+The pictures show the demo data of the app and follow the theme of this site.
+
+## Containers
+
+The container list shows the image, state, ports and Compose stack of each container. Filter it by name, image or state, group it by stack and act on several containers at once: start, stop, restart, pause, kill and remove. A container opens with its details, logs, CPU and memory and a terminal.
+
+<Screenshot
+  src="containers-dark.png"
+  light="containers-light.png"
+  alt="The container list of Gantry: six containers with image, state, ports and Compose stack"
+  caption="The containers of an engine."
+/>
+
+## Compose stacks
+
+A stack shows its services and their containers, with the working directory and the Compose files. Run up, restart, pull or down on it, or deploy a Compose file as a new stack.
+
+<Screenshot
+  src="compose-stack-dark.png"
+  light="compose-stack-light.png"
+  alt="The Compose stack shop with its actions and the containers of the services api, db, web and worker"
+  caption="One Compose stack and its services."
+/>
+
+## Images, volumes and networks
+
+The image list shows the size and the use of each image. Pull an image, remove one, or prune the dangling or unused ones. Volumes and networks have views of their own, where you create and remove them.
+
+<Screenshot
+  src="images-dark.png"
+  light="images-light.png"
+  alt="The image list of Gantry: seven images with tag, size, creation date and usage, one marked as dangling"
+  caption="The images of an engine."
+/>
+
+## Engine and cleanup
+
+The System view shows information about the engine and how much disk space images, containers, volumes and the build cache use. Choose what to remove; nothing is removed before you confirm the preview.
+
+## Remote hosts
+
+Beside the local engine, Gantry connects to remote hosts over SSH, to TCP endpoints and to your Docker contexts. Every view works on the endpoint you chose.
+
+<Screenshot
+  src="remote-hosts-dark.png"
+  light="remote-hosts-light.png"
+  alt="The Endpoints view with a local Unix socket and a remote host over SSH, both reachable"
+  caption="A local engine and a remote host."
+/>

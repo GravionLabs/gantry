@@ -1,6 +1,6 @@
 # Contributing
 
-Read [AGENTS.md](AGENTS.md) first: architecture, rules, verify commands and the issue and PR conventions.
+Read [AGENTS.md](AGENTS.md) first: architecture rules, verify commands and the branch and PR conventions.
 
 ## Development
 
@@ -9,6 +9,11 @@ CSP problem shows up while developing and not only in the installers (#96). Only
 `ws://localhost:1420` and `http://localhost:1420` for the Angular dev server's live reload. When you change `csp`,
 change `devCsp` the same way. Tauri does not rewrite assets the dev server serves, so
 `dangerousDisableAssetCspModification` has no effect there; the CSP header itself still applies.
+
+`pnpm start:demo` runs the app in a plain browser with sample data and no Tauri or engine, for screenshots and a
+demo. `tsconfig.demo.json` swaps the `@tauri-apps/*` modules for the stand-ins in `src/demo/`. A new command needs
+an answer in `src/demo/answers.ts` or an entry in `NOT_IN_DEMO` there (commands that change the engine); a command
+without an answer is recorded in `window.__demoFailures`.
 
 ## Release flow
 

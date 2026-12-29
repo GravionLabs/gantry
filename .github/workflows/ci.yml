@@ -16,6 +16,38 @@ permissions:
   contents: read
 
 jobs:
+  # A pull request that changes no Rust-relevant path skips `rust` (#251); every other event runs it,
+  # and so does a file list that cannot be read. `src/testing/ci-changes.spec.ts` runs this script.
+  changes:
+    name: changes (which jobs run)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      rust: ${{ steps.filter.outputs.rust }}
+    steps:
+      - id: filter
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          rust=true
+          # src/app/core/bindings.ts: crates/gantry-core/tests/bindings.rs compares it with the generated one.
+          rust_paths='\.rs$|(^|/)Cargo\.(toml|lock)$|^(crates|src-tauri|\.cargo)/|^rust-toolchain'
+          rust_paths+='|^src/app/core/bindings\.ts$|^\.github/workflows/ci\.yml$'
+          if [ "$EVENT" = pull_request ]; then
+            # The old name of a renamed file counts. The API lists at most 3000 files: a longer list is cut.
+            if files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | .filename, (.previous_filename // empty)') \
+              && [ -n "$files" ] && [ "$(wc -l <<<"$files")" -lt 3000 ] && ! grep -qE "$rust_paths" <<<"$files"; then
+              rust=false
+            fi
+          fi
+          echo "rust=$rust" >> "$GITHUB_OUTPUT"
+
   frontend:
     name: frontend (lint, format, test, build)
     runs-on: ubuntu-24.04
@@ -34,6 +66,8 @@ jobs:
 
   rust:
     name: rust (fmt, clippy, test)
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
     runs-on: ubuntu-24.04
     env:
       CARGO_INCREMENTAL: 0
@@ -57,18 +91,21 @@ jobs:
       - run: cargo test --workspace
 
   # Aggregate check: the rulesets require only "ci", so build jobs can be renamed or split
-  # without editing them. A skipped or cancelled needed job counts as a failure.
+  # without editing them. A needed job that was skipped passes; a failed or cancelled one does not.
   ci:
     name: ci
     if: ${{ always() }}
-    needs: [frontend, rust]
+    needs: [changes, frontend, rust]
     runs-on: ubuntu-24.04
     steps:
-      - name: Require all build jobs to succeed
+      - name: Require no failed or cancelled job
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
           echo "needed job results: $RESULTS"
           for r in $RESULTS; do
-            [ "$r" = "success" ] || { echo "::error::a needed job finished with '$r'"; exit 1; }
+            case "$r" in
+              success | skipped) ;;
+              *) echo "::error::a needed job finished with '$r'"; exit 1 ;;
+            esac
           done

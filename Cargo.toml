@@ -31,3 +31,10 @@ lto = true
 opt-level = 3
 panic = "abort"
 strip = true
+
+# Line tables keep file and line in backtraces; full debuginfo makes target/ large and linking slow.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

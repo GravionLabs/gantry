@@ -82,6 +82,7 @@
   <hx-popover #createPopover ariaLabelledBy="create-title" (hidden)="cancelCreate()">
     @if (creating()) {
     <form
+      hxForm
       class="create"
       novalidate
       (input)="createProblem.set(null)"
@@ -120,7 +121,9 @@
   @if (problem(); as text) {
   <hx-message severity="error" role="alert">
     Cannot read the volumes: {{ text }}
-    <button hx-button variant="outlined" type="button" (click)="retry()">Retry</button>
+    <button hx-button variant="outlined" severity="secondary" type="button" (click)="retry()">
+      Retry
+    </button>
   </hx-message>
   } @if (result(); as outcome) {
   <hx-message
@@ -128,7 +131,9 @@
     [attr.role]="outcome.failed ? 'alert' : 'status'"
   >
     {{ outcome.text }}
-    <button hx-button variant="outlined" type="button" (click)="dismissResult()">Dismiss</button>
+    <button hx-button variant="text" severity="secondary" type="button" (click)="dismissResult()">
+      Dismiss
+    </button>
   </hx-message>
   } @if (!loaded()) {
   <p class="state" role="status">Loading volumes…</p>

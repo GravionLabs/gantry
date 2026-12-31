@@ -1,0 +1,160 @@
+{
+  "axe/color-contrast a[href$=\"localhost:6379\"]": {
+    "reason": "Gantry's amber brand accent (--h-primary-color of src/tokens.css) has about 2:1 on a light surface; changing it for the light theme is a design decision for the owner. Here it is link text",
+    "found": {
+      "containers": [1, 0],
+      "endpoint-switcher": [1, 0]
+    }
+  },
+  "axe/color-contrast a[href$=\"localhost:3000\"]": {
+    "reason": "Gantry's amber brand accent (--h-primary-color of src/tokens.css) has about 2:1 on a light surface; changing it for the light theme is a design decision for the owner. Here it is link text",
+    "found": {
+      "containers": [1, 0],
+      "endpoint-switcher": [1, 0]
+    }
+  },
+  "axe/color-contrast a[href$=\"localhost:8080\"]": {
+    "reason": "Gantry's amber brand accent (--h-primary-color of src/tokens.css) has about 2:1 on a light surface; changing it for the light theme is a design decision for the owner. Here it is link text",
+    "found": {
+      "containers": [1, 0],
+      "endpoint-switcher": [1, 0]
+    }
+  },
+  "axe/label-content-name-mismatch a[href$=\"localhost:6379\"]": {
+    "reason": "The port link is named by the URL it opens, its text is the port mapping of the engine",
+    "found": {
+      "containers": [1, 1],
+      "endpoint-switcher": [1, 1]
+    }
+  },
+  "axe/label-content-name-mismatch a[href$=\"localhost:3000\"]": {
+    "reason": "The port link is named by the URL it opens, its text is the port mapping of the engine",
+    "found": {
+      "containers": [1, 1],
+      "endpoint-switcher": [1, 1]
+    }
+  },
+  "axe/label-content-name-mismatch a[href$=\"localhost:8080\"]": {
+    "reason": "The port link is named by the URL it opens, its text is the port mapping of the engine",
+    "found": {
+      "containers": [1, 1],
+      "endpoint-switcher": [1, 1]
+    }
+  },
+  "axe/label-content-name-mismatch button[title=\"Switch endpoint\"]": {
+    "reason": "The status bar button is named 'Active endpoint: switch', its text is the endpoint and its state; renaming it is left out of the contrast work",
+    "found": {
+      "containers": [1, 1],
+      "compose-stack": [1, 1],
+      "images": [1, 1],
+      "remote-hosts": [1, 1],
+      "volumes": [1, 1],
+      "networks": [1, 1],
+      "system": [1, 1],
+      "settings": [1, 1],
+      "endpoint-form": [1, 1],
+      "create-volume": [1, 1],
+      "endpoint-switcher": [1, 1],
+      "network-select": [1, 1]
+    }
+  },
+  "helix/faint button.hx-activity-bar-item.hx-activity-bar-active": {
+    "reason": "Helix's activity bar: the fill only marks the current view, which the icon and label identify",
+    "found": {
+      "containers": [1, 1],
+      "compose-stack": [1, 1],
+      "images": [1, 1],
+      "remote-hosts": [1, 1],
+      "volumes": [1, 1],
+      "networks": [1, 1],
+      "system": [1, 1],
+      "settings": [1, 1],
+      "endpoint-form": [1, 1],
+      "create-volume": [1, 1],
+      "cleanup-dialog": [1, 1],
+      "endpoint-switcher": [1, 1],
+      "network-select": [1, 1]
+    }
+  },
+  "axe/color-contrast div[comp-id=\"*\"]": {
+    "reason": "An untagged image is dimmed on purpose (.dangling-cell); in the light theme the dimmed amber link stays below 4.5:1",
+    "found": {
+      "images": [1, 0]
+    }
+  },
+  "helix/faint button.hx-button": {
+    "reason": "Gantry's amber brand accent (--h-primary-color of src/tokens.css) has about 2:1 on a light surface; changing it for the light theme is a design decision for the owner. A filled primary button is identified by its near-black label, not by its boundary",
+    "found": {
+      "remote-hosts": [1, 0],
+      "endpoint-form": [1, 0],
+      "create-volume": [1, 0],
+      "cleanup-dialog": [1, 0]
+    }
+  },
+  "axe/color-contrast .active": {
+    "reason": "Helix's selected table row in the dark theme: its muted text has 4.17:1 on the amber tint of the row",
+    "found": {
+      "remote-hosts": [0, 1],
+      "endpoint-form": [0, 1]
+    }
+  },
+  "axe/color-contrast .hx-button-text.hx-button-secondary[variant=\"text\"]": {
+    "reason": "Helix's selected table row in the dark theme: its muted text has 4.17:1 on the amber tint of the row",
+    "found": {
+      "remote-hosts": [0, 1]
+    }
+  },
+  "helix/faint button.hx-button.hx-button-sm": {
+    "reason": "Gantry's amber brand accent (--h-primary-color of src/tokens.css) has about 2:1 on a light surface; changing it for the light theme is a design decision for the owner. A filled primary button is identified by its near-black label, not by its boundary",
+    "found": {
+      "volumes": [1, 0],
+      "networks": [1, 0],
+      "system": [1, 0],
+      "create-volume": [1, 0],
+      "cleanup-dialog": [1, 0],
+      "network-select": [1, 0]
+    }
+  },
+  "axe/color-contrast .hx-button-text[variant=\"text\"][severity=\"secondary\"]": {
+    "reason": "Helix's selected table row in the dark theme: its muted text has 4.17:1 on the amber tint of the row",
+    "found": {
+      "endpoint-form": [0, 1]
+    }
+  },
+  "helix/faint #hx-field-control-*": {
+    "reason": "Gantry's amber brand accent (--h-primary-color of src/tokens.css) has about 2:1 on a light surface; changing it for the light theme is a design decision for the owner. A filled primary button is identified by its near-black label, not by its boundary",
+    "found": {
+      "create-volume": [1, 0]
+    }
+  },
+  "axe/color-contrast .manage": {
+    "reason": "Gantry's amber brand accent (--h-primary-color of src/tokens.css) has about 2:1 on a light surface; changing it for the light theme is a design decision for the owner. Here it is link text",
+    "found": {
+      "endpoint-switcher": [1, 0]
+    }
+  },
+  "helix/faint button.hx-list-row.hx-list-row-current": {
+    "reason": "Helix's list: the fill only marks the current row, whose text identifies it (aria-current)",
+    "found": {
+      "endpoint-switcher": [1, 1]
+    }
+  },
+  "helix/faint button.hx-button.manage.hx-button-link": {
+    "reason": "A Helix link button in the endpoint switcher: its text identifies it, the fill only shows a state",
+    "found": {
+      "endpoint-switcher": [1, 1]
+    }
+  },
+  "helix/faint hx-select.hx-select.hx-select-sm.hx-select-open": {
+    "reason": "Gantry's amber brand accent (--h-primary-color of src/tokens.css) has about 2:1 on a light surface; changing it for the light theme is a design decision for the owner. Here it is the focus border of the open select",
+    "found": {
+      "network-select": [1, 0]
+    }
+  },
+  "helix/not-measured div.hx-select-panel": {
+    "reason": "Helix's select overlay lies above elements that are no ancestors of it, so the script cannot measure it",
+    "found": {
+      "network-select": [1, 1]
+    }
+  }
+}

@@ -22,5 +22,16 @@
       "reason": "The stderr line background is a translucent tint of the literal stderr red on the dark log surface; a Helix token would change with the theme"
     }
   ],
-  "eslint": []
+  "eslint": [
+    {
+      "files": ["src/app/volumes/volumes-view.html"],
+      "rules": ["helix/one-primary-button"],
+      "reason": "Create in the popover of the create form is the primary button of its own surface; the rule reads the popover and the view's Create… as one scope"
+    },
+    {
+      "files": ["src/app/networks/networks-view.html"],
+      "rules": ["helix/one-primary-button"],
+      "reason": "Create in the popover of the create form is the primary button of its own surface; the rule reads the popover and the view's Create… as one scope"
+    }
+  ]
 }

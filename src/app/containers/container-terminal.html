@@ -4,7 +4,7 @@
     The container is not running. Start it to open a terminal.
   </hx-message>
   }
-  <form class="options" novalidate (submit)="$event.preventDefault(); open()">
+  <form hxForm class="options" novalidate (submit)="$event.preventDefault(); open()">
     <div class="fields">
       <hx-field label="Shell">
         <hx-select

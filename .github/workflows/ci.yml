@@ -64,6 +64,22 @@ jobs:
       - run: pnpm test
       - run: pnpm build
 
+  # The controls and texts of the demo app, light and dark: axe-core and the contrast check of Helix (#269).
+  contrast:
+    name: contrast (browser check)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:contrast
+
   rust:
     name: rust (fmt, clippy, test)
     needs: changes
@@ -95,7 +111,7 @@ jobs:
   ci:
     name: ci
     if: ${{ always() }}
-    needs: [changes, frontend, rust]
+    needs: [changes, frontend, contrast, rust]
     runs-on: ubuntu-24.04
     steps:
       - name: Require no failed or cancelled job

@@ -53,3 +53,6 @@ Thumbs.db
 
 # Screenshots of a change, for its pull request
 .agents/proof/
+
+# Playwright (pnpm test:contrast)
+/test-results/

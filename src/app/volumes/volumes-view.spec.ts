@@ -127,20 +127,25 @@ describe("volume create form", () => {
     expect(field("name").getAttribute("aria-required")).toBe("true");
   });
 
-  it.each(["", "   "])("shows the error when the name %j is left", async (value) => {
-    const { type, leave, field, description } = await openCreateForm();
-    await type("name", value);
-    await leave("name");
+  it.each(["", "   "])(
+    "shows the error for the name %j from the first submit on",
+    async (value) => {
+      const { type, leave, enter, field, description } = await openCreateForm();
+      await type("name", value);
+      await leave("name");
+      expect(field("name").hasAttribute("aria-invalid")).toBe(false);
+      await enter();
 
-    expect(field("name").getAttribute("aria-invalid")).toBe("true");
-    expect(description(field("name"))).toContain("Enter a volume name");
-    expect(createMock).not.toHaveBeenCalled();
-  });
+      expect(field("name").getAttribute("aria-invalid")).toBe("true");
+      expect(description(field("name"))).toContain("Enter a volume name");
+      expect(createMock).not.toHaveBeenCalled();
+    },
+  );
 
   it("shows a fresh form after an error and a close", async () => {
-    const { render, button, toolbar, popover, type, leave } = await openCreateForm();
+    const { render, button, toolbar, popover, type, enter } = await openCreateForm();
     await type("name", " ");
-    await leave("name");
+    await enter();
     button("Cancel", popover()!).click();
     await render();
     toolbar.click();
@@ -150,11 +155,13 @@ describe("volume create form", () => {
     expect(popover()!.querySelector("input")!.value).toBe("");
   });
 
-  it("shows an invalid labels value when the field is left", async () => {
-    const { type, leave, field, description } = await openCreateForm();
+  it("shows an invalid labels value from the first submit on", async () => {
+    const { type, leave, enter, field, description } = await openCreateForm();
     await type("labels", "=core");
     expect(field("labels").hasAttribute("aria-invalid")).toBe(false);
     await leave("labels");
+    expect(field("labels").hasAttribute("aria-invalid")).toBe(false);
+    await enter();
 
     expect(field("labels").getAttribute("aria-invalid")).toBe("true");
     expect(description(field("labels"))).toContain(

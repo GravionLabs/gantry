@@ -14,6 +14,7 @@ use serde::Serialize;
 use specta::Type;
 use tokio::sync::Notify;
 
+use crate::engine::prune_client;
 use crate::{Error, Result};
 
 /// What the engine shows for an image without a repository or a tag.
@@ -264,7 +265,10 @@ pub async fn prune_images(docker: &Docker, all: bool) -> Result<PruneOutcome> {
     let options = PruneImagesOptionsBuilder::default()
         .filters(&filters)
         .build();
-    let response = docker.prune_images(Some(options)).await?;
+    let response = prune_client(docker)
+        .await?
+        .prune_images(Some(options))
+        .await?;
     Ok(PruneOutcome {
         removed: response
             .images_deleted

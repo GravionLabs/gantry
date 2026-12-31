@@ -9,6 +9,7 @@ use bollard::query_parameters::{
 use serde::{Deserialize, Serialize};
 use specta::Type;
 
+use crate::engine::prune_client;
 use crate::{Container, ContainerState, Image, Result, Volume};
 
 /// What the engine reports about itself.
@@ -299,7 +300,10 @@ async fn clean(docker: &Docker, category: CleanupCategory) -> Result<CleanupOutc
     let (removed, reclaimed) = match category {
         CleanupCategory::Containers => {
             let options = PruneContainersOptionsBuilder::default().build();
-            let response = docker.prune_containers(Some(options)).await?;
+            let response = prune_client(docker)
+                .await?
+                .prune_containers(Some(options))
+                .await?;
             (
                 response.containers_deleted.map_or(0, |v| v.len()),
                 response.space_reclaimed,
@@ -315,7 +319,10 @@ async fn clean(docker: &Docker, category: CleanupCategory) -> Result<CleanupOutc
         }
         CleanupCategory::BuildCache => {
             let options = PruneBuildOptionsBuilder::default().all(true).build();
-            let response = docker.prune_build(Some(options)).await?;
+            let response = prune_client(docker)
+                .await?
+                .prune_build(Some(options))
+                .await?;
             (
                 response.caches_deleted.map_or(0, |v| v.len()),
                 response.space_reclaimed,

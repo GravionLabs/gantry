@@ -12,6 +12,7 @@ use bollard::query_parameters::{
 use serde::Serialize;
 use specta::Type;
 
+use crate::engine::prune_client;
 use crate::{Error, Label, Result};
 
 /// One row of the volume list.
@@ -202,7 +203,10 @@ pub async fn prune_volumes(docker: &Docker) -> Result<VolumePruneOutcome> {
     let options = PruneVolumesOptionsBuilder::default()
         .filters(&filters)
         .build();
-    let response = docker.prune_volumes(Some(options)).await?;
+    let response = prune_client(docker)
+        .await?
+        .prune_volumes(Some(options))
+        .await?;
     Ok(VolumePruneOutcome {
         removed: response.volumes_deleted.unwrap_or_default(),
         reclaimed: response.space_reclaimed.unwrap_or(0).max(0) as f64,

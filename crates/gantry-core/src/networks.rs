@@ -14,6 +14,7 @@ use bollard::query_parameters::{
 use serde::Serialize;
 use specta::Type;
 
+use crate::engine::prune_client;
 use crate::{Error, Result};
 
 /// The networks every engine creates; they cannot be removed.
@@ -183,7 +184,10 @@ pub struct NetworkPruneOutcome {
 /// Removes every network no container uses (the built-in ones stay).
 pub async fn prune_networks(docker: &Docker) -> Result<NetworkPruneOutcome> {
     let options = PruneNetworksOptionsBuilder::default().build();
-    let response = docker.prune_networks(Some(options)).await?;
+    let response = prune_client(docker)
+        .await?
+        .prune_networks(Some(options))
+        .await?;
     Ok(NetworkPruneOutcome {
         removed: response.networks_deleted.unwrap_or_default(),
     })

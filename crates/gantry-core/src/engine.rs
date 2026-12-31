@@ -1,10 +1,15 @@
+use std::time::Duration;
+
 use bollard::{API_DEFAULT_VERSION, Docker};
 use serde::Serialize;
 use specta::Type;
 
 use crate::{Endpoint, EndpointKind, Result};
 
+/// How long a request may take, connecting included. Prunes get [`PRUNE_TIMEOUT`] instead.
 const TIMEOUT_SECS: u64 = 10;
+/// The engine answers a prune only when it has deleted everything, which can take many minutes.
+const PRUNE_TIMEOUT: Duration = Duration::from_secs(60 * 60);
 
 /// Version information of a connected engine.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
@@ -40,6 +45,13 @@ pub fn connect(endpoint: &Endpoint) -> Result<Docker> {
         EndpointKind::Ssh => crate::ssh::connect(address, TIMEOUT_SECS)?,
     };
     Ok(docker)
+}
+
+/// The client to send a prune with: the same connection, with [`PRUNE_TIMEOUT`]. The ping first
+/// lets an unreachable engine fail after the short timeout instead of the long one.
+pub(crate) async fn prune_client(docker: &Docker) -> Result<Docker> {
+    docker.ping().await?;
+    Ok(docker.clone().with_timeout(PRUNE_TIMEOUT))
 }
 
 /// Connects and reads the engine version.

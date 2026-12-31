@@ -54,5 +54,9 @@ Thumbs.db
 # Screenshots of a change, for its pull request
 .agents/proof/
 
+# Skills are installed on each machine, not committed
+.agents/skills/
+.claude/skills/
+
 # Playwright (pnpm test:contrast)
 /test-results/

@@ -27,5 +27,5 @@ hx-app-shell svg {
 
 // Set on purpose to show that the checks fail; reverted by the next commit (#269).
 :root {
-  --h-button-outlined-secondary-border-color: transparent;
+  --h-button-outlined-secondary-border-color: var(--h-surface-200);
 }

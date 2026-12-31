@@ -104,7 +104,10 @@ describe("spacing and radii of the migrated views", () => {
     const source = readFileSync(resolve(process.cwd(), "src/app", file), "utf8");
     const excepted = LITERAL_EXCEPTIONS.filter((entry) => entry.file === file);
 
-    expect(literals(source)).toEqual(excepted.map((entry) => entry.declaration));
+    expect(
+      literals(source),
+      `src/app/${file}: a gap, padding or margin is a --h-space-* step or 0, a radius a --h-border-radius-* step; a literal that stays is an entry of LITERAL_EXCEPTIONS in this spec`,
+    ).toEqual(excepted.map((entry) => entry.declaration));
   });
 
   it("gives a reason for every exception, each in a checked file", () => {

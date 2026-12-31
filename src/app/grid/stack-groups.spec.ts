@@ -62,7 +62,10 @@ function make(): void {
     {
       ...stackGroupOptions({ grouped: () => grouped, collapsed: () => collapsed }),
       fullWidthCellRenderer: (() => document.createElement("div")) as never,
-      columnDefs: [{ field: "name" as never, sort: "asc", sortable: true }],
+      columnDefs: [
+        { field: "name" as never, sort: "asc", sortable: true },
+        { field: "state" as never, sortable: true },
+      ],
       rowData: toRows(containers, true),
       getRowId: (p) => p.data.id,
       rowSelection: { mode: "multiRow", selectAll: "filtered", isRowSelectable: isSelectable },
@@ -180,6 +183,20 @@ describe("the grouped grid", () => {
     expect(shown()).toEqual(["[app]", "x-api", "y-db", "[blog]", "[null]", "zeta"]);
     setCollapsed("blog", false);
     expect(shown()).toContain("a-db");
+  });
+
+  it.each([
+    ["the name", "name"],
+    ["the state", "state"],
+  ])("keeps the order across a toggle when sorted by %s", (_label, colId) => {
+    make();
+    api.applyColumnState({ state: [{ colId, sort: "desc" }], defaultState: { sort: null } });
+    const before = shown();
+    setCollapsed("blog", true);
+    setCollapsed("app", true);
+    setCollapsed("blog", false);
+    setCollapsed("app", false);
+    expect(shown()).toEqual(before);
   });
 
   it("collapses the group of the containers without a stack", () => {

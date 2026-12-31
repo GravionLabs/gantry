@@ -33,7 +33,9 @@
   @if (problem(); as text) {
   <hx-message severity="error" role="alert">
     Cannot read the system information: {{ text }}
-    <button hx-button variant="outlined" type="button" (click)="refresh()">Retry</button>
+    <button hx-button variant="outlined" severity="secondary" type="button" (click)="refresh()">
+      Retry
+    </button>
   </hx-message>
   } @if (result(); as outcome) {
   <hx-message
@@ -41,7 +43,9 @@
     [attr.role]="outcome.failed ? 'alert' : 'status'"
   >
     {{ outcome.text }}
-    <button hx-button variant="outlined" type="button" (click)="dismissResult()">Dismiss</button>
+    <button hx-button variant="text" severity="secondary" type="button" (click)="dismissResult()">
+      Dismiss
+    </button>
   </hx-message>
   } @if (!loaded()) {
   <p class="state" role="status">Reading the engine…</p>
@@ -110,6 +114,7 @@
   >
     @if (cleaning(); as state) {
     <form
+      hxForm
       #cleanupForm
       id="cleanup-form"
       class="cleanup"

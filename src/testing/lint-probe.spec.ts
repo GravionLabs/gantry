@@ -61,7 +61,7 @@ describe("lint probe", () => {
   );
 
   it(
-    "Stylelint reports the hex color, rgb(), the off-scale font size, the styled native control and the .btn classes in a stylesheet",
+    "Stylelint reports the hex color, rgb(), the off-scale font size, the styled native control, the .btn classes and a color of a control in a stylesheet",
     async () => {
       const { results } = await stylelint.lint({ files: `${PROBE}/probe.css`, ignorePath: [] });
       expect(results[0].warnings.map((w) => `${w.rule} ${w.line}`).sort()).toEqual(
@@ -80,6 +80,7 @@ describe("lint probe", () => {
           "function-disallowed-list 27",
           "function-disallowed-list 28",
           "no-unknown-custom-properties 29",
+          "property-disallowed-list 35",
         ].sort(),
       );
     },

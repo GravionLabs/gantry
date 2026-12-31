@@ -89,7 +89,9 @@
   @if (phase() === 'error') {
   <hx-message severity="error" role="alert">
     Cannot read the logs: {{ problem() }}
-    <button hx-button variant="outlined" type="button" (click)="retry()">Retry</button>
+    <button hx-button variant="outlined" severity="secondary" type="button" (click)="retry()">
+      Retry
+    </button>
   </hx-message>
   }
 

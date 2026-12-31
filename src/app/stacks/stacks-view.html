@@ -5,7 +5,14 @@
   @if (detail(); as stack) {
   <header class="head">
     <h1 id="stacks-title">{{ stack.name }}</h1>
-    <button hx-button size="small" variant="outlined" type="button" (click)="back()">
+    <button
+      hx-button
+      size="small"
+      variant="outlined"
+      severity="secondary"
+      type="button"
+      (click)="back()"
+    >
       All stacks
     </button>
   </header>
@@ -30,6 +37,7 @@
       <button
         hx-button
         variant="outlined"
+        severity="secondary"
         type="button"
         [disabled]="!canAct() || running() !== null"
         (click)="perform(item.action)"
@@ -40,6 +48,7 @@
       <button
         hx-button
         variant="outlined"
+        severity="secondary"
         type="button"
         [disabled]="!canAct() || running() !== null"
         (click)="askDown(downOption)"
@@ -47,7 +56,9 @@
         Down…
       </button>
       @if (running() !== null) {
-      <button hx-button variant="outlined" type="button" (click)="stop()">Stop</button>
+      <button hx-button variant="outlined" severity="secondary" type="button" (click)="stop()">
+        Stop
+      </button>
       }
     </div>
     <ng-template #downOption>
@@ -112,7 +123,9 @@
   @if (problem(); as text) {
   <hx-message severity="error" role="alert">
     Cannot read the stacks: {{ text }}
-    <button hx-button variant="outlined" type="button" (click)="retry()">Retry</button>
+    <button hx-button variant="outlined" severity="secondary" type="button" (click)="retry()">
+      Retry
+    </button>
   </hx-message>
   } @if (!loaded()) {
   <p class="state" role="status">Loading stacks…</p>

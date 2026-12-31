@@ -2,8 +2,23 @@
   <header class="head">
     <h1 id="endpoints-title">Endpoints</h1>
     <div class="actions">
-      <button hx-button variant="outlined" type="button" (click)="store.refresh()">Refresh</button>
-      <button hx-button type="button" (click)="startAdd()">Add endpoint</button>
+      <button
+        hx-button
+        variant="outlined"
+        severity="secondary"
+        type="button"
+        (click)="store.refresh()"
+      >
+        Refresh
+      </button>
+      <button
+        hx-button
+        [severity]="editing() ? 'secondary' : 'primary'"
+        type="button"
+        (click)="startAdd()"
+      >
+        Add endpoint
+      </button>
     </div>
   </header>
 
@@ -46,6 +61,7 @@
             <button
               hx-button
               variant="text"
+              severity="secondary"
               type="button"
               [disabled]="entry.id === store.activeId()"
               [attr.aria-label]="'Use ' + entry.endpoint.name"
@@ -56,6 +72,7 @@
             <button
               hx-button
               variant="text"
+              severity="secondary"
               type="button"
               [attr.aria-label]="'Test connection to ' + entry.endpoint.name"
               (click)="store.recheck(entry.id)"
@@ -66,6 +83,7 @@
             <button
               hx-button
               variant="text"
+              severity="secondary"
               type="button"
               [attr.aria-label]="'Edit ' + entry.endpoint.name"
               (click)="startEdit(entry)"
@@ -98,7 +116,15 @@
   <hx-message severity="warn" role="alertdialog" aria-label="Confirm removal">
     Remove the endpoint “{{ removingName() }}”? Only Gantry forgets it; the engine is untouched.
     <button hx-button severity="danger" type="button" (click)="confirmRemove()">Remove</button>
-    <button hx-button variant="outlined" type="button" (click)="removing.set(null)">Cancel</button>
+    <button
+      hx-button
+      variant="text"
+      severity="secondary"
+      type="button"
+      (click)="removing.set(null)"
+    >
+      Cancel
+    </button>
   </hx-message>
   } @if (editing(); as mode) {
   <form class="form" (submit)="$event.preventDefault(); save()" aria-label="Endpoint">
@@ -138,10 +164,19 @@
     <hx-message severity="success">{{ result }}</hx-message>
     }
     <div class="actions">
-      <button hx-button variant="outlined" type="button" [disabled]="busy()" (click)="test()">
+      <button
+        hx-button
+        variant="outlined"
+        severity="secondary"
+        type="button"
+        [disabled]="busy()"
+        (click)="test()"
+      >
         Test connection
       </button>
-      <button hx-button variant="text" type="button" (click)="cancel()">Cancel</button>
+      <button hx-button variant="text" severity="secondary" type="button" (click)="cancel()">
+        Cancel
+      </button>
       <button hx-button type="submit" [disabled]="busy()">Save</button>
     </div>
   </form>

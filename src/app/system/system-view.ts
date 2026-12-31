@@ -14,6 +14,7 @@ import {
   HxCheckbox,
   HxDialog,
   HxField,
+  HxForm,
   HxFieldset,
   HxMessage,
 } from "@gravionlabs/helix-ui";
@@ -42,7 +43,7 @@ import {
 @Component({
   selector: "app-system-view",
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [HxButton, HxCheckbox, HxDialog, HxField, HxFieldset, HxMessage],
+  imports: [HxButton, HxCheckbox, HxDialog, HxField, HxForm, HxFieldset, HxMessage],
   templateUrl: "./system-view.html",
   styleUrl: "./system-view.css",
 })

@@ -42,8 +42,14 @@ Binding for every UI change. Read the base guide named above first (`pnpm instal
 ### Headings and type
 
 - The heading of a view (`h1`) is `--h-font-size-lg`, weight 600; the heading of a section, form or panel in it (`h2`) is `--h-font-size-md`. Settings is `hx-settings-view`, which brings its own headings.
-- `pnpm lint` (and so CI) runs the Helix lint preset: `helix/no-raw-control` in templates, and Stylelint on `src/**/*.css` and inline `styles`: no hex or `rgb()`/`hsl()` color, `font-size` from the type scale, no rule set for a native control or a `.btn*` class. An exception is an entry of `scripts/lint/helix-allow.json` with one file, one rule and a reason; `helixAllow` throws without a reason. `src/testing/lint-probe/` holds deliberate violations and its spec fails when a rule stops reporting.
+- `pnpm lint` (and so CI) runs the Helix lint preset: `helix/no-raw-control` in templates, and Stylelint on `src/**/*.css` and inline `styles`: no hex or `rgb()`/`hsl()` color, `font-size` from the type scale, no rule set for a native control or a `.btn*` class, no background, border or text color token of a control. The template rules `helix/form-directive` (a `<form>` with an `hx-field` is a `<form hxForm>`), `helix/button-look` and `helix/one-primary-button` run there too. An exception is an entry of `scripts/lint/helix-allow.json` with one file, one rule and a reason; `helixAllow` throws without a reason. `src/testing/lint-probe/` holds deliberate violations and its spec fails when a rule stops reporting.
 - In the stylesheets of the app shell, Volumes, Networks, System, Settings, the container logs and the terminals, `src/app/component-styles.spec.ts` fails on a gap, padding or margin that is no `--h-space-*` step (or `0`) and on a radius that is no `--h-border-radius-*` step. An exception is an entry of `LITERAL_EXCEPTIONS` there, with a reason.
+
+## Contrast check
+
+- `pnpm test:contrast` (CI job `contrast`, on every pull request) opens the demo app in headless Chromium, light and dark, and runs axe-core (WCAG A and AA rules) and `measureControlContrast` of `@gravionlabs/helix-lint/contrast` (borders and backgrounds of controls, 3:1). It uses port 1425, like `pnpm screenshots`.
+- The screens are those of `scripts/screenshots/views.mjs` plus the forms, the dialog and the menus of `e2e/screens.mjs`. A new view or overlay is added there.
+- A finding that stays is an entry of `e2e/contrast-baseline.json`: the key is the check and the last step of the selector, `reason` says why it stays, and `found` counts per screen how often it is found, light then dark. The check fails on an entry without a reason, on more findings than listed and on fewer (a stale entry). A failing run prints the findings and their counts.
 
 ## Dialogs
 

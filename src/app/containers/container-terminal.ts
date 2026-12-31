@@ -9,7 +9,15 @@ import {
   signal,
 } from "@angular/core";
 import { FormField, form, submit, validate } from "@angular/forms/signals";
-import { HxButton, HxField, HxInput, HxMessage, HxSelect, HxTabBar } from "@gravionlabs/helix-ui";
+import {
+  HxButton,
+  HxField,
+  HxForm,
+  HxInput,
+  HxMessage,
+  HxSelect,
+  HxTabBar,
+} from "@gravionlabs/helix-ui";
 
 import type { Endpoint } from "../core/bindings";
 import {
@@ -43,7 +51,17 @@ function commandError(line: string): { kind: string; message: string } | undefin
 @Component({
   selector: "app-container-terminal",
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TerminalSession, FormField, HxButton, HxField, HxInput, HxMessage, HxSelect, HxTabBar],
+  imports: [
+    TerminalSession,
+    FormField,
+    HxButton,
+    HxField,
+    HxForm,
+    HxInput,
+    HxMessage,
+    HxSelect,
+    HxTabBar,
+  ],
   templateUrl: "./container-terminal.html",
   styleUrl: "./container-terminal.css",
 })

@@ -71,7 +71,13 @@
         <p>{{ endpoints.activeError() }}</p>
         <div class="buttons">
           <button hx-button type="button" (click)="endpoints.retry()">Retry</button>
-          <button hx-button variant="outlined" type="button" (click)="shell.select('endpoints')">
+          <button
+            hx-button
+            variant="outlined"
+            severity="secondary"
+            type="button"
+            (click)="shell.select('endpoints')"
+          >
             Manage endpoints
           </button>
         </div>

@@ -53,7 +53,14 @@
         Pull
       </button>
       @if (pulling() !== null) {
-      <button hx-button size="small" variant="outlined" type="button" (click)="cancelPull()">
+      <button
+        hx-button
+        size="small"
+        variant="text"
+        severity="secondary"
+        type="button"
+        (click)="cancelPull()"
+      >
         Cancel
       </button>
       }
@@ -108,7 +115,9 @@
   @if (problem(); as text) {
   <hx-message severity="error" role="alert">
     Cannot read the images: {{ text }}
-    <button hx-button variant="outlined" type="button" (click)="retry()">Retry</button>
+    <button hx-button variant="outlined" severity="secondary" type="button" (click)="retry()">
+      Retry
+    </button>
   </hx-message>
   } @if (pulling(); as reference) {
   <div class="progress" role="status" aria-live="polite" aria-label="Pull progress">
@@ -140,7 +149,9 @@
     [attr.role]="outcome.failed ? 'alert' : 'status'"
   >
     {{ outcome.text }}
-    <button hx-button variant="outlined" type="button" (click)="dismissResult()">Dismiss</button>
+    <button hx-button variant="text" severity="secondary" type="button" (click)="dismissResult()">
+      Dismiss
+    </button>
   </hx-message>
   } @if (!loaded()) {
   <p class="state" role="status">Loading images…</p>

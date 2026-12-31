@@ -246,10 +246,12 @@ describe("container terminal", () => {
     expect(description(field("Command"))).toContain('Missing closing " in the command');
   });
 
-  it("shows the error when the empty command is left, until the field is shown anew", () => {
-    const { pickShell, leave, field, description } = open();
+  it("shows the error for the empty command from the first submit on", async () => {
+    const { pickShell, leave, openTerminal, field, description } = open();
     pickShell("custom");
     leave("Command");
+    expect(field("Command").hasAttribute("aria-invalid")).toBe(false);
+    await openTerminal();
 
     expect(field("Command").getAttribute("aria-invalid")).toBe("true");
     expect(description(field("Command"))).toContain("Enter a command to run");
@@ -257,7 +259,7 @@ describe("container terminal", () => {
     pickShell("sh");
     pickShell("custom");
 
-    expect(field("Command").hasAttribute("aria-invalid")).toBe(false);
+    expect(field("Command").getAttribute("aria-invalid")).toBe("true");
   });
 
   it("opens a preset shell although the hidden command is empty", async () => {

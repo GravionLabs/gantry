@@ -85,12 +85,16 @@
   @if (list.problem(); as problem) { @if (list.phase() === 'error') {
   <hx-message severity="error" role="alert">
     Cannot read the containers: {{ problem }}
-    <button hx-button variant="outlined" type="button" (click)="list.retry()">Retry</button>
+    <button hx-button variant="outlined" severity="secondary" type="button" (click)="list.retry()">
+      Retry
+    </button>
   </hx-message>
   } @else {
   <hx-message severity="warn" role="status">
     Connection to the engine lost, reconnecting: {{ problem }}
-    <button hx-button variant="outlined" type="button" (click)="list.retry()">Retry now</button>
+    <button hx-button variant="outlined" severity="secondary" type="button" (click)="list.retry()">
+      Retry now
+    </button>
   </hx-message>
   } } @if (progress(); as text) {
   <p class="state" role="status" aria-live="polite">{{ text }}…</p>
@@ -101,12 +105,16 @@
       <li><strong>{{ f.name }}</strong>: {{ f.message }}</li>
       }
     </ul>
-    <button hx-button variant="outlined" type="button" (click)="dismissResult()">Dismiss</button>
+    <button hx-button variant="text" severity="secondary" type="button" (click)="dismissResult()">
+      Dismiss
+    </button>
   </hx-message>
   } @else if (summary(); as text) {
   <hx-message severity="success" role="status">
     {{ text }}
-    <button hx-button variant="outlined" type="button" (click)="dismissResult()">Dismiss</button>
+    <button hx-button variant="text" severity="secondary" type="button" (click)="dismissResult()">
+      Dismiss
+    </button>
   </hx-message>
   } @if (list.phase() === 'loading') {
   <p class="state" role="status">Loading containers…</p>
@@ -132,6 +140,7 @@
     [doesExternalFilterPass]="groupOptions.doesExternalFilterPass"
     [context]="context"
     [suppressCellFocus]="true"
+    [animateRows]="false"
     (gridReady)="gridReady($event)"
     (gridPreDestroyed)="gridDestroyed()"
     (selectionChanged)="selectionChanged($event)"

@@ -120,7 +120,7 @@ describe("ci aggregate job", () => {
     }).status;
 
   it("needs every job and always runs", () => {
-    expect(job("ci")).toContain("    needs: [changes, frontend, rust]\n");
+    expect(job("ci")).toContain("    needs: [changes, frontend, contrast, rust]\n");
     expect(job("ci")).toContain("    if: ${{ always() }}\n");
     expect(job("ci")).toContain("          RESULTS: ${{ join(needs.*.result, ' ') }}\n");
   });

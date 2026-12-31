@@ -29,3 +29,8 @@ a.btn {
   padding: var(--h-nope);
   margin: var(--h-space-2) var(--h-nope-either, 0);
 }
+
+/* A color of a control that covers the one of Helix (#269). */
+.own-color {
+  --h-button-secondary-border-color: transparent;
+}

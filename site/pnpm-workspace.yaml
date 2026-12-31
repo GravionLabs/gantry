@@ -9,4 +9,4 @@ allowBuilds:
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   # Own design system, pinned on its own (not with the helix packages of the app).
-  - "@gravionlabs/helix-starlight@23.13.0"
+  - "@gravionlabs/helix-starlight@23.24.0"

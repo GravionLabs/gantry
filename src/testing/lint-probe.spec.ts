@@ -33,6 +33,10 @@ interface AllowFile {
   stylelint: { files: string[]; rules: string[]; reason: string }[];
 }
 
+/** What to do with an allowlist entry whose rule no longer reports in its file. */
+const unused = (entry: { files: string[]; rules: string[] }) =>
+  `${entry.files[0]} ${entry.rules[0]} suppresses nothing: remove the entry from scripts/lint/helix-allow.json`;
+
 describe("lint probe", () => {
   it(
     "ESLint reports the raw controls of a template file",
@@ -61,7 +65,7 @@ describe("lint probe", () => {
   );
 
   it(
-    "Stylelint reports the hex color, rgb(), the off-scale font size, the styled native control and the .btn classes in a stylesheet",
+    "Stylelint reports the hex color, rgb(), the off-scale font size, the styled native control, the .btn classes and a color of a control in a stylesheet",
     async () => {
       const { results } = await stylelint.lint({ files: `${PROBE}/probe.css`, ignorePath: [] });
       expect(results[0].warnings.map((w) => `${w.rule} ${w.line}`).sort()).toEqual(
@@ -80,6 +84,7 @@ describe("lint probe", () => {
           "function-disallowed-list 27",
           "function-disallowed-list 28",
           "no-unknown-custom-properties 29",
+          "property-disallowed-list 35",
         ].sort(),
       );
     },
@@ -119,11 +124,12 @@ describe("lint probe", () => {
   it("every allowlist entry names a file, a rule and a reason; an entry without one throws", () => {
     const allow = JSON.parse(readFileSync("scripts/lint/helix-allow.json", "utf8")) as AllowFile;
     for (const entry of [...allow.eslint, ...allow.stylelint]) {
-      expect(entry.reason.trim().length).toBeGreaterThan(10);
+      const fix = `scripts/lint/helix-allow.json, ${entry.files} ${entry.rules}: an entry has one file path without a glob, one rule and a concrete reason`;
+      expect(entry.reason.trim().length, fix).toBeGreaterThan(10);
       // One file and one rule per entry: a glob or a list would hide new violations.
-      expect(entry.files).toHaveLength(1);
-      expect(entry.rules).toHaveLength(1);
-      for (const file of entry.files) expect(file).not.toContain("*");
+      expect(entry.files, fix).toHaveLength(1);
+      expect(entry.rules, fix).toHaveLength(1);
+      for (const file of entry.files) expect(file, fix).not.toContain("*");
     }
     const bare = { files: ["src/app/x.css"], rules: ["helix/no-raw-control"] };
     expect(() => eslintAllow(bare)).toThrow(/reason/);
@@ -145,14 +151,14 @@ describe("lint probe", () => {
           configBasedir: process.cwd(),
         });
         const rules = results[0].warnings.map((w) => w.rule);
-        expect(rules, `${entry.files[0]} ${entry.rules[0]}`).toContain(entry.rules[0]);
+        expect(rules, unused(entry)).toContain(entry.rules[0]);
       }
       for (const entry of allow.eslint) {
         const [result] = await new ESLint({
           overrideConfig: { files: entry.files, rules: { [entry.rules[0]]: "error" } },
         }).lintFiles(entry.files);
         const rules = result.messages.map((m) => m.ruleId);
-        expect(rules, `${entry.files[0]} ${entry.rules[0]}`).toContain(entry.rules[0]);
+        expect(rules, unused(entry)).toContain(entry.rules[0]);
       }
     },
     TIMEOUT,

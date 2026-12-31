@@ -1,6 +1,8 @@
 <section class="details" aria-labelledby="details-title">
   <header class="head">
-    <button hx-button variant="outlined" type="button" (click)="back()">← Containers</button>
+    <button hx-button variant="outlined" severity="secondary" type="button" (click)="back()">
+      ← Containers
+    </button>
     <h1 id="details-title">{{ details()?.name ?? id() }}</h1>
   </header>
 
@@ -18,7 +20,9 @@
   } @case ('error') {
   <hx-message severity="error" role="alert">
     Cannot read the container: {{ problem() }}
-    <button hx-button variant="outlined" type="button" (click)="load()">Retry</button>
+    <button hx-button variant="outlined" severity="secondary" type="button" (click)="load()">
+      Retry
+    </button>
   </hx-message>
   } @case ('ready') { @if (details(); as d) {
   <hx-tabs [value]="tab()" (valueChange)="select($event)">
@@ -99,7 +103,13 @@
       <hx-tab-panel value="environment">
         <ng-template hxTabContent>
           <div class="toolbar">
-            <button hx-button variant="outlined" type="button" (click)="toggleRevealAll()">
+            <button
+              hx-button
+              variant="outlined"
+              severity="secondary"
+              type="button"
+              (click)="toggleRevealAll()"
+            >
               {{ revealAll() ? 'Hide all values' : 'Reveal all values' }}
             </button>
           </div>
@@ -126,6 +136,7 @@
                   <button
                     hx-button
                     variant="outlined"
+                    severity="secondary"
                     type="button"
                     [attr.aria-pressed]="isRevealed(e.name)"
                     [attr.aria-label]="(isRevealed(e.name) ? 'Hide ' : 'Reveal ') + e.name"
@@ -243,7 +254,13 @@
       <hx-tab-panel value="raw">
         <ng-template hxTabContent>
           <div class="toolbar">
-            <button hx-button variant="outlined" type="button" (click)="toggleRevealAll()">
+            <button
+              hx-button
+              variant="outlined"
+              severity="secondary"
+              type="button"
+              (click)="toggleRevealAll()"
+            >
               {{ revealAll() ? 'Hide environment values' : 'Reveal environment values' }}
             </button>
           </div>

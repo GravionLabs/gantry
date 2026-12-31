@@ -1,6 +1,8 @@
 // @vitest-environment happy-dom
 import { signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
+import { By } from "@angular/platform-browser";
+import { AgGridAngular } from "ag-grid-angular";
 import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-browser/testing";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -152,5 +154,43 @@ describe("container removal", () => {
       ],
       expect.any(Function),
     );
+  });
+});
+
+describe("container grid rows", () => {
+  afterEach(() => {
+    TestBed.resetTestingModule();
+    document.body.innerHTML = "";
+  });
+
+  it("does not animate the rows, so a stack toggle does not slide them", async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        { provide: SETTINGS_BACKEND, useValue: { load: async () => ({}), save: async () => {} } },
+        { provide: EndpointStore, useValue: { active: () => ({ endpoint }) } },
+        { provide: ShellService, useValue: {} },
+      ],
+    });
+    renderTemplateOf(ContainersView, "containers/containers-view.html", [
+      {
+        provide: ContainerList,
+        useValue: {
+          containers: signal(containers),
+          phase: signal("ready"),
+          problem: signal(null),
+          start: vi.fn(),
+        },
+      },
+      {
+        provide: StatsFeed,
+        useValue: { samples: signal(new Map()), track: vi.fn(), clear: vi.fn() },
+      },
+    ]);
+    const fixture = TestBed.createComponent(ContainersView);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const grid = fixture.debugElement.query(By.directive(AgGridAngular));
+
+    expect(grid.componentInstance.animateRows).toBe(false);
   });
 });
